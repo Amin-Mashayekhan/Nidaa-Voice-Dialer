@@ -1,0 +1,12 @@
+<!--
+  Merged on top of the main manifest when the app is built "dial only"
+  (DIAL_ONLY=true, or the Gradle property dialOnly=true). It removes the
+  permissions to place calls and read the SIMs: every number then opens in
+  the phone app, where the person presses call. For stores or users that
+  do not want an app with the call permission.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.CALL_PHONE" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
+</manifest>

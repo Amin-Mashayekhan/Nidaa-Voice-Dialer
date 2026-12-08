@@ -1,0 +1,33 @@
+feat: Nidaa 0.1.0 - voice dialer for Android, web, Linux and macOS
+
+Say or type a name in Persian, Arabic or Latin letters, pick the person,
+call. Flutter pub workspace in three layers:
+
+- dialer_core (pure Dart): normaliser, command words and honorifics,
+  cross-script phonetic key, weighted Damerau-Levenshtein + Jaro-Winkler
+  matcher over a word vocabulary; vCard parser; phone-number and
+  special-number rules; the call flow as a pure state machine; versioned
+  settings and call-memory formats.
+- dialer_lib (Flutter): onboarding with privacy notice, main screen (mic,
+  typed search, results, number and SIM choice), settings, about, privacy;
+  controllers for settings, address book and dialer; isolate match worker;
+  platform interfaces with in-memory fakes; en/fa/ar translations.
+- app: Android bridge in Kotlin (contacts, SpeechRecognizer, placeCall
+  with SIM choice, emergency check, permissions), web (Web Speech API,
+  .vcf import, tel: links, localStorage), desktop (.vcf via the system
+  file chooser, tel: hand-off); brand icons for every platform.
+
+Privacy: no INTERNET permission on Android; contacts only in memory;
+recogniser never gets contact names; speech off until opted in; no call
+without a tap; emergency numbers always go to the phone app; optional
+dial-only build (DIAL_ONLY=true) without CALL_PHONE.
+
+Quality: 81 core tests (matcher on 401 invented reference pairs: top-1
+96.9%, top-5 99.2%, no-match 95.2%; property test over 20,000 random event
+sequences) and 54 library tests (controllers, translation rules, layouts in
+three languages at 320 px with text x2). analyze --fatal-infos clean. CI for
+rules, tests and builds on Android, web, Linux, macOS, Windows.
+
+Not yet verified on a real phone; see docs/PROGRESS.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

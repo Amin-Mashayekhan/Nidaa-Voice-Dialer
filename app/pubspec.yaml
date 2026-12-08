@@ -1,0 +1,30 @@
+name: voice_dialer
+description: >-
+  Nidaa - the thin runner. Builds the services of the platform it runs on
+  and hands them to dialer_lib.
+publish_to: none
+# The one version number. `AppInfo.version` in dialer_lib must match it;
+# a test (packages/dialer_lib/test/rules_test.dart) fails when they differ.
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  dialer_core:
+  dialer_lib:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.6
+  web: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  image: ^4.13.1
+  path: ^1.9.1
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true

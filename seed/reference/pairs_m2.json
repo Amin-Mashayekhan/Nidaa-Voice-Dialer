@@ -1,0 +1,3147 @@
+{
+ "formatVersion": 1,
+ "note": "What a speech recogniser might return, and which contacts are a correct answer.",
+ "pairs": [
+  {
+   "heard": "کیانا حسینی",
+   "expected": [
+    "c0004"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "هادی صفری",
+   "expected": [
+    "c0005"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "آتنا حیدری",
+   "expected": [
+    "c0007"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "یاسر محمدی",
+   "expected": [
+    "c0012"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "سارا ظریفی",
+   "expected": [
+    "c0014"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "لیلا رحیمی",
+   "expected": [
+    "c0017"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "وحید هاشمی",
+   "expected": [
+    "c0023"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "طاهره صالحی",
+   "expected": [
+    "c0032"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "لیلا کریمی",
+   "expected": [
+    "c0039"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "کوروش صالحی",
+   "expected": [
+    "c0044"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "حسین رضایی",
+   "expected": [
+    "c0051"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "نازنین ذاکری",
+   "expected": [
+    "c0057"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "الناز شریفی",
+   "expected": [
+    "c0076"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "مینا اکبری",
+   "expected": [
+    "c0077"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "آرش توکلی",
+   "expected": [
+    "c0078"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "سارا دهقان",
+   "expected": [
+    "c0083"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "مسعود یوسفی",
+   "expected": [
+    "c0084"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "مجید رحیمی",
+   "expected": [
+    "c0091"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "مهدی عباسی",
+   "expected": [
+    "c0096"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "سهراب دهقان",
+   "expected": [
+    "c0105"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "نرگس محمد زاده",
+   "expected": [
+    "c0015"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "علیرضا علی زاده",
+   "expected": [
+    "c0028"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "مسعود تقی زاده",
+   "expected": [
+    "c0048"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمد حسین عباسی",
+   "expected": [
+    "c0061"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "تماس",
+   "expected": [
+    "c0165"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "نور",
+   "expected": [
+    "c0313"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "امید",
+   "expected": [
+    "c0416"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "مامان",
+   "expected": [
+    "c0245"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "خاله مریم",
+   "expected": [
+    "c0346"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "دکتر حسین احمدی",
+   "expected": [
+    "c0451"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمدرضا قاسمی نژاد",
+   "expected": [
+    "c0095"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "علی کارواش",
+   "expected": [
+    "c0124"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "Mohammad Reza Karimi Nejad",
+   "expected": [
+    "c0113"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "حسین رظایی",
+   "expected": [
+    "c0051"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "غاسم کاویانی",
+   "expected": [
+    "c0109"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "یاصر محمدی",
+   "expected": [
+    "c0012"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "آرش رظایی",
+   "expected": [
+    "c0177"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "کوروش سالحی",
+   "expected": [
+    "c0044"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "شیرین یگانح",
+   "expected": [
+    "c0528"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "یاصمن هاشمی",
+   "expected": [
+    "c0544"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "ذهرا نوری",
+   "expected": [
+    "c0211"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "فاطمه سادات رظایی نژاد",
+   "expected": [
+    "c0108"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "منسور رستمی",
+   "expected": [
+    "c0414"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "مهمد امین مرادی",
+   "expected": [
+    "c0478"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "داریوش فطحی",
+   "expected": [
+    "c0310"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "احمد ذارعی",
+   "expected": [
+    "c0271"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "نسترن سادقی",
+   "expected": [
+    "c0135"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "ماحان پناهی",
+   "expected": [
+    "c0259"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "مصعود مرادی",
+   "expected": [
+    "c0168"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "هانیه منسوری",
+   "expected": [
+    "c0115"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمد باغری",
+   "expected": [
+    "c0537"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "ایمان اصفندیاری",
+   "expected": [
+    "c0386"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "صمیرا پناهی",
+   "expected": [
+    "c0322"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "وهید هاشمی",
+   "expected": [
+    "c0023"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "ناذنین باقری",
+   "expected": [
+    "c0543"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "صارا میر علی",
+   "expected": [
+    "c0160"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "هانیه ذارعی",
+   "expected": [
+    "c0223"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "شیرین باغری",
+   "expected": [
+    "c0284"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "نادر پناحی",
+   "expected": [
+    "c0018"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "پوریا ذارعی",
+   "expected": [
+    "c0153"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "کیانا حصینی",
+   "expected": [
+    "c0004"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "معسومه دهقان",
+   "expected": [
+    "c0405"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "علی اکبر غنبری",
+   "expected": [
+    "c0276"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمدرظا نجفی",
+   "expected": [
+    "c0368"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "فرهاد سلتانی",
+   "expected": [
+    "c0466"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "مهدی واعزی",
+   "expected": [
+    "c0041"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "شادی منسوری",
+   "expected": [
+    "c0071"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمد حصین عباسی",
+   "expected": [
+    "c0061"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "آرش طوکلی",
+   "expected": [
+    "c0078"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "یاصر یوسفی",
+   "expected": [
+    "c0224"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "معسومه رحیمی",
+   "expected": [
+    "c0515"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمد حسین رظایی",
+   "expected": [
+    "c0121"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "سپیده قلامی",
+   "expected": [
+    "c0231"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "حادی",
+   "expected": [
+    "c0232"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "معصومه ذندی",
+   "expected": [
+    "c0518"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "جواد پورمهمدی",
+   "expected": [
+    "c0432"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "طورج پناهی",
+   "expected": [
+    "c0214"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "طیام اکبری",
+   "expected": [
+    "c0193"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "آیدا سابتی",
+   "expected": [
+    "c0285"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمد مهدی عباصی",
+   "expected": [
+    "c0236"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "ناسر محمدی",
+   "expected": [
+    "c0216"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "علی اکبر رظایی نژاد",
+   "expected": [
+    "c0207"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "سریا پناهی",
+   "expected": [
+    "c0294"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "شادی سادقی",
+   "expected": [
+    "c0531"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "صهراب یوسفی",
+   "expected": [
+    "c0525"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمد مهدی رظایی نژاد",
+   "expected": [
+    "c0249"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "زهرا سادات رظایی",
+   "expected": [
+    "c0396"
+   ],
+   "kind": "homophone",
+   "lang": "fa"
+  },
+  {
+   "heard": "همتی",
+   "expected": [
+    "c0006"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "نادر",
+   "expected": [
+    "c0018"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "ضیا",
+   "expected": [
+    "c0021"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "رسولی",
+   "expected": [
+    "c0036"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "واعظی",
+   "expected": [
+    "c0041"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "فروغی",
+   "expected": [
+    "c0068"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "تیموری",
+   "expected": [
+    "c0070"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "گلشنی",
+   "expected": [
+    "c0090"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "لطفی",
+   "expected": [
+    "c0093"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "پیمان",
+   "expected": [
+    "c0098"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "خشایار",
+   "expected": [
+    "c0103"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "بهمنی",
+   "expected": [
+    "c0111"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "تهرانچی",
+   "expected": [
+    "c0131"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "ایزدی",
+   "expected": [
+    "c0148"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "سپهری",
+   "expected": [
+    "c0150"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "خدابنده",
+   "expected": [
+    "c0151"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "یداله",
+   "expected": [
+    "c0158"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "شجاعی",
+   "expected": [
+    "c0161"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "مشیری",
+   "expected": [
+    "c0170"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "تیام",
+   "expected": [
+    "c0193"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "سیاوش",
+   "expected": [
+    "c0208"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "بیژن",
+   "expected": [
+    "c0210"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "تورج",
+   "expected": [
+    "c0214"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "رستم",
+   "expected": [
+    "c0256"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "هومن",
+   "expected": [
+    "c0317"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "ارسلان",
+   "expected": [
+    "c0326"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "جهانگیری",
+   "expected": [
+    "c0351"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "جمشید",
+   "expected": [
+    "c0356"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "دانشور",
+   "expected": [
+    "c0367"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "شروین",
+   "expected": [
+    "c0380"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "اسفندیاری",
+   "expected": [
+    "c0386"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "عطایی",
+   "expected": [
+    "c0402"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "گودرز",
+   "expected": [
+    "c0431"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "پورمحمدی",
+   "expected": [
+    "c0432"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "چراغی",
+   "expected": [
+    "c0434"
+   ],
+   "kind": "last_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "رامین",
+   "expected": [
+    "c0439"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "سهیل",
+   "expected": [
+    "c0445"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "کیارش",
+   "expected": [
+    "c0472"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "فریبرز",
+   "expected": [
+    "c0475"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "بردیا",
+   "expected": [
+    "c0477"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "Ali",
+   "expected": [
+    "c0124",
+    "c0141",
+    "c0248",
+    "c0461",
+    "c0488"
+   ],
+   "kind": "first_only",
+   "lang": "en"
+  },
+  {
+   "heard": "علی",
+   "expected": [
+    "c0087",
+    "c0130",
+    "c0141",
+    "c0248",
+    "c0461",
+    "c0476",
+    "c0488",
+    "c0535"
+   ],
+   "kind": "first_only",
+   "lang": "fa"
+  },
+  {
+   "heard": "زنگ بزن به وحید خسروی",
+   "expected": [
+    "c0107"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "با قاسم کاویانی تماس بگیر",
+   "expected": [
+    "c0109"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "شماره ترانه منصوری رو بگیر",
+   "expected": [
+    "c0110"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "به هانیه منصوری زنگ بزن",
+   "expected": [
+    "c0115"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "زنگ بزن به مصطفی خسروی",
+   "expected": [
+    "c0126"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "با زهرا رستمی تماس بگیر",
+   "expected": [
+    "c0128"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "شماره نسترن صادقی رو بگیر",
+   "expected": [
+    "c0135"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "به طاهره کریمی زنگ بزن",
+   "expected": [
+    "c0147"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "زنگ بزن به شیرین جعفری",
+   "expected": [
+    "c0152"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "با مسعود مرادی تماس بگیر",
+   "expected": [
+    "c0168"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "شماره حسین بیگی رو بگیر",
+   "expected": [
+    "c0172"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "به پویا زارعی زنگ بزن",
+   "expected": [
+    "c0174"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "زنگ بزن به آرش رضایی",
+   "expected": [
+    "c0177"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "با جواد منصوری تماس بگیر",
+   "expected": [
+    "c0184"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "شماره احمد قاسمی رو بگیر",
+   "expected": [
+    "c0194"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "به مینا عطاری زنگ بزن",
+   "expected": [
+    "c0205"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "زنگ بزن به آتنا رضایی",
+   "expected": [
+    "c0212"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "با کیوان زارعی تماس بگیر",
+   "expected": [
+    "c0215"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "شماره ناصر محمدی رو بگیر",
+   "expected": [
+    "c0216"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "به رویا طاهری زنگ بزن",
+   "expected": [
+    "c0219"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "زنگ بزن به هانیه زارعی",
+   "expected": [
+    "c0223"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "با سپیده غلامی تماس بگیر",
+   "expected": [
+    "c0231"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "زنگ بزن به مامان",
+   "expected": [
+    "c0245"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "با بابا تماس بگیر",
+   "expected": [
+    "c0548"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "شماره عمو رضا رو بگیر",
+   "expected": [
+    "c0454"
+   ],
+   "kind": "command_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "اتصل ب هيفاء حداد",
+   "expected": [
+    "c0009"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل على أسماء السيد",
+   "expected": [
+    "c0020"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "كلم منى الشريف",
+   "expected": [
+    "c0035"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل ب نبيل العبيدي",
+   "expected": [
+    "c0045"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل على نورة المصري",
+   "expected": [
+    "c0052"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "كلم سامي العمري",
+   "expected": [
+    "c0054"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل ب منى المصري",
+   "expected": [
+    "c0079"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل على إبراهيم الساعدي",
+   "expected": [
+    "c0099"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "كلم محمود الشامي",
+   "expected": [
+    "c0106"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل ب عبد الرحمن حداد",
+   "expected": [
+    "c0119"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل على مؤمن الشمري",
+   "expected": [
+    "c0120"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "كلم حسين حداد",
+   "expected": [
+    "c0125"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل ب علي العتيبي",
+   "expected": [
+    "c0130"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل على هيفاء النجار",
+   "expected": [
+    "c0139"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "كلم فهد النجار",
+   "expected": [
+    "c0144"
+   ],
+   "kind": "command_ar",
+   "lang": "ar"
+  },
+  {
+   "heard": "call Emma Collins",
+   "expected": [
+    "c0013"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "dial Sophie Smith",
+   "expected": [
+    "c0022"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "phone Emma Clark",
+   "expected": [
+    "c0037"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "call Dr. Emily Carter mobile",
+   "expected": [
+    "c0038"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "call Mark Green",
+   "expected": [
+    "c0063"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "dial David Walker",
+   "expected": [
+    "c0081"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "phone Rachel Brown",
+   "expected": [
+    "c0088"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "call Rachel Carter mobile",
+   "expected": [
+    "c0116"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "call Naser Ghorbani",
+   "expected": [
+    "c0001"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "dial Bahram Moosavi",
+   "expected": [
+    "c0010"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "phone Parisa Taheri",
+   "expected": [
+    "c0031"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "call Bahram Moradi mobile",
+   "expected": [
+    "c0034"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "call Kaveh Zarei",
+   "expected": [
+    "c0053"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "dial Roya Panahi",
+   "expected": [
+    "c0059"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "phone Alireza Tavakoli",
+   "expected": [
+    "c0060"
+   ],
+   "kind": "command_en",
+   "lang": "en"
+  },
+  {
+   "heard": "مریم رستمی",
+   "expected": [
+    "c0155"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "مهسا هاشمی",
+   "expected": [
+    "c0162"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "سپیده سلطانی",
+   "expected": [
+    "c0173"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "بابک غلامی",
+   "expected": [
+    "c0178"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "زهرا رضایی",
+   "expected": [
+    "c0181"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "نسترن کریمی",
+   "expected": [
+    "c0186"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "حامد طاهری",
+   "expected": [
+    "c0191"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "امیر خسروی",
+   "expected": [
+    "c0202"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "آزاده باقری",
+   "expected": [
+    "c0203"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "رویا منصوری",
+   "expected": [
+    "c0217"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "سمیرا مرادی",
+   "expected": [
+    "c0220"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "نسترن صالحی",
+   "expected": [
+    "c0225"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "سپیده یوسفی",
+   "expected": [
+    "c0228"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "احمد خسروی",
+   "expected": [
+    "c0229"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "سمیرا کاظمی",
+   "expected": [
+    "c0230"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "سارا یوسفی",
+   "expected": [
+    "c0238"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "زهرا غفاری",
+   "expected": [
+    "c0247"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "پارسا موسوی",
+   "expected": [
+    "c0251"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "پویا صالحی",
+   "expected": [
+    "c0263"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "وحید زارعی",
+   "expected": [
+    "c0268"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "نیما جعفری",
+   "expected": [
+    "c0281"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمدرضا نوری",
+   "expected": [
+    "c0290"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "سارا کاظمی",
+   "expected": [
+    "c0308"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "سعید زارعی",
+   "expected": [
+    "c0311"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "امیر حسین اکبری",
+   "expected": [
+    "c0314"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "بهزاد حسینی",
+   "expected": [
+    "c0315"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "بابک کریمی",
+   "expected": [
+    "c0319"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "آرمان قربانی",
+   "expected": [
+    "c0327"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "محمد کریمی",
+   "expected": [
+    "c0370",
+    "c0376"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "کوروش هاشمی",
+   "expected": [
+    "c0112",
+    "c0449"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "Samira Gholami",
+   "expected": [
+    "c0235"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Ahmad Zarei",
+   "expected": [
+    "c0271"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Mehdi Najafi",
+   "expected": [
+    "c0273"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Alireza Salehi",
+   "expected": [
+    "c0275"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Shirin Bagheri",
+   "expected": [
+    "c0284"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Mahsa Sadeghi",
+   "expected": [
+    "c0298"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Zahra Zarei",
+   "expected": [
+    "c0306"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Dariush Fathi",
+   "expected": [
+    "c0310"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Sina Khosravi",
+   "expected": [
+    "c0312"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Samira Panahi",
+   "expected": [
+    "c0322"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Nima Najafi",
+   "expected": [
+    "c0337"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Arman Akbari",
+   "expected": [
+    "c0353"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Masoud Sadeghi",
+   "expected": [
+    "c0365"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Azadeh Mohammadi",
+   "expected": [
+    "c0400"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "Keyvan Panahi",
+   "expected": [
+    "c0401"
+   ],
+   "kind": "persian_saved_latin_heard",
+   "lang": "en"
+  },
+  {
+   "heard": "اسماء السيد",
+   "expected": [
+    "c0020"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "نوره المصري",
+   "expected": [
+    "c0052"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ابراهيم الساعدي",
+   "expected": [
+    "c0099"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "مومن الشمري",
+   "expected": [
+    "c0120"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "عادل الاحمد",
+   "expected": [
+    "c0201"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ايمان القاسم",
+   "expected": [
+    "c0254"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "اسماء البغدادي",
+   "expected": [
+    "c0323"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "فاطمه المطيري",
+   "expected": [
+    "c0324"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "نوره الرفاعي",
+   "expected": [
+    "c0329"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "روى المصري",
+   "expected": [
+    "c0359"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "هبه الشريف",
+   "expected": [
+    "c0387"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "روى النجار",
+   "expected": [
+    "c0397"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "اسماء العبيدي",
+   "expected": [
+    "c0436"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "رايد الحسيني",
+   "expected": [
+    "c0482"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ابراهيم البغدادي",
+   "expected": [
+    "c0484"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "دانه العمري",
+   "expected": [
+    "c0490"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "مومن النجار",
+   "expected": [
+    "c0496"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "نوره",
+   "expected": [
+    "c0030"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ابراهيم",
+   "expected": [
+    "c0050"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "هبه",
+   "expected": [
+    "c0100"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "دانه",
+   "expected": [
+    "c0195"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "رايد",
+   "expected": [
+    "c0277"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "مومن",
+   "expected": [
+    "c0462"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "فاطمه",
+   "expected": [
+    "c0506"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ابو عبد الله",
+   "expected": [
+    "c0025"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ام نور",
+   "expected": [
+    "c0123"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ام احمد",
+   "expected": [
+    "c0134"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ابو خالد",
+   "expected": [
+    "c0246"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ام يوسف",
+   "expected": [
+    "c0269"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "ام محمد",
+   "expected": [
+    "c0395"
+   ],
+   "kind": "arabic",
+   "lang": "ar"
+  },
+  {
+   "heard": "Emma Collins",
+   "expected": [
+    "c0013"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Sophie Smith",
+   "expected": [
+    "c0022"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Emma Clark",
+   "expected": [
+    "c0037"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "emily carter",
+   "expected": [
+    "c0038"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Mark Green",
+   "expected": [
+    "c0063"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "David Walker",
+   "expected": [
+    "c0081"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Rachel Brown",
+   "expected": [
+    "c0088"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "rachel carter",
+   "expected": [
+    "c0116"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Chris Moore",
+   "expected": [
+    "c0117"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Peter Edwards",
+   "expected": [
+    "c0122"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Emily Brown",
+   "expected": [
+    "c0133"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "daniel hall",
+   "expected": [
+    "c0142"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Lucy Edwards",
+   "expected": [
+    "c0143"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Peter Hall",
+   "expected": [
+    "c0149"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Henry King",
+   "expected": [
+    "c0156"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "michael green",
+   "expected": [
+    "c0159"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Michael Smith",
+   "expected": [
+    "c0171"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Sophie Brown",
+   "expected": [
+    "c0183"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Laura Adams",
+   "expected": [
+    "c0188"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "megan wright",
+   "expected": [
+    "c0189"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Andrew Young",
+   "expected": [
+    "c0190"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Sarah Turner",
+   "expected": [
+    "c0192"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Grace Scott",
+   "expected": [
+    "c0198"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "george walker",
+   "expected": [
+    "c0252"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Lucy Parker",
+   "expected": [
+    "c0253"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "آتنا حدری",
+   "expected": [
+    "c0007"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "لیلا رحمی",
+   "expected": [
+    "c0017"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "وحید هشمی",
+   "expected": [
+    "c0023"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "طاهره صلحی",
+   "expected": [
+    "c0032"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "کوروش صلحی",
+   "expected": [
+    "c0044"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "الناز شرفی",
+   "expected": [
+    "c0076"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "مینا اکری",
+   "expected": [
+    "c0077"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "آرش تکلی",
+   "expected": [
+    "c0078"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "مسعود یسفی",
+   "expected": [
+    "c0084"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "مجید رحمی",
+   "expected": [
+    "c0091"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "مهدی عبسی",
+   "expected": [
+    "c0096"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "وحید خسوی",
+   "expected": [
+    "c0107"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "ترانه منصری",
+   "expected": [
+    "c0110"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "هانیه منصری",
+   "expected": [
+    "c0115"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "مصطفی خسوی",
+   "expected": [
+    "c0126"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "نسترن صدقی",
+   "expected": [
+    "c0135"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "شیرین جفری",
+   "expected": [
+    "c0152"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "مسعود مردی",
+   "expected": [
+    "c0168"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "جواد منصری",
+   "expected": [
+    "c0184"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "احمد قسمی",
+   "expected": [
+    "c0194"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "رویا طهری",
+   "expected": [
+    "c0219"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "شاهین بقری",
+   "expected": [
+    "c0257"
+   ],
+   "kind": "dropped_syllable",
+   "lang": "fa"
+  },
+  {
+   "heard": "ثابتی الناز",
+   "expected": [
+    "c0545"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "هاشمی یاسمن",
+   "expected": [
+    "c0544"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "باقری نازنین",
+   "expected": [
+    "c0543"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "کاظمی شهرام",
+   "expected": [
+    "c0538"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "باقری محمد",
+   "expected": [
+    "c0537"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "صادقی شادی",
+   "expected": [
+    "c0531"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "حیدری امیرحسین",
+   "expected": [
+    "c0527"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "یوسفی سهراب",
+   "expected": [
+    "c0525"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "اکبری سمیرا",
+   "expected": [
+    "c0523"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "رحیمی معصومه",
+   "expected": [
+    "c0515"
+   ],
+   "kind": "reversed",
+   "lang": "fa"
+  },
+  {
+   "heard": "نازنین ملکی",
+   "expected": [
+    "c0029"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "آقای شادی منصوری",
+   "expected": [
+    "c0071"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "هادی کاویانی",
+   "expected": [
+    "c0072"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "آقای زینب یوسفی",
+   "expected": [
+    "c0136"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "فاطمه بیگی",
+   "expected": [
+    "c0138"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "دکتر پوریا زارعی",
+   "expected": [
+    "c0153"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "آقای سمیرا پناهی",
+   "expected": [
+    "c0322"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "دکتر یاسمن باقری",
+   "expected": [
+    "c0333"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "مهندس نیما نجفی",
+   "expected": [
+    "c0337"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "آقای آرمان اکبری",
+   "expected": [
+    "c0353"
+   ],
+   "kind": "prefix",
+   "lang": "fa"
+  },
+  {
+   "heard": "ابی",
+   "expected": [
+    "c0042"
+   ],
+   "kind": "nickname",
+   "lang": "fa"
+  },
+  {
+   "heard": "غلام",
+   "expected": [
+    "c0332"
+   ],
+   "kind": "nickname",
+   "lang": "fa"
+  },
+  {
+   "heard": "فاطی",
+   "expected": [
+    "c0415"
+   ],
+   "kind": "nickname",
+   "lang": "fa"
+  },
+  {
+   "heard": "ممد دهقان",
+   "expected": [
+    "c0464"
+   ],
+   "kind": "nickname",
+   "lang": "fa"
+  },
+  {
+   "heard": "بهی",
+   "expected": [
+    "c0503"
+   ],
+   "kind": "nickname",
+   "lang": "fa"
+  },
+  {
+   "heard": "نسترن شریفی",
+   "expected": [
+    "c0011"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "پریسا توکلی",
+   "expected": [
+    "c0016"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "کیوان نوری",
+   "expected": [
+    "c0043"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "سپیده قربانی",
+   "expected": [
+    "c0046"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "کاوه حیدری",
+   "expected": [
+    "c0047"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "هانیه صفری",
+   "expected": [
+    "c0066"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "بابک ثابتی",
+   "expected": [
+    "c0075"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "پارسا محمدی",
+   "expected": [
+    "c0086"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "ندا باقری",
+   "expected": [
+    "c0092"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "هادی سعیدی",
+   "expected": [
+    "c0104"
+   ],
+   "kind": "arabic_letters",
+   "lang": "fa"
+  },
+  {
+   "heard": "سارا",
+   "expected": [
+    "c0227"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "ساره",
+   "expected": [
+    "c0303",
+    "c0513"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "زهرا",
+   "expected": [
+    "c0062"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "ظهرا",
+   "expected": [
+    "c0200"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "حسن",
+   "expected": [
+    "c0027"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "حسین",
+   "expected": [
+    "c0325"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "محسن",
+   "expected": [
+    "c0447"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "محسنی",
+   "expected": [
+    "c0491"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "علی محمدی",
+   "expected": [
+    "c0087",
+    "c0476"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "فاطمه زارعی",
+   "expected": [
+    "c0019",
+    "c0415"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "فاطیما زارعی",
+   "expected": [
+    "c0132"
+   ],
+   "kind": "exact_fa",
+   "lang": "fa"
+  },
+  {
+   "heard": "Ali Rezaei",
+   "expected": [
+    "c0248"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Ali Rezaee",
+   "expected": [
+    "c0141"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Sara Ahmadi",
+   "expected": [
+    "c0250"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Sarah Ahmady",
+   "expected": [
+    "c0242"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Ahmad Hosseini",
+   "expected": [
+    "c0056"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "Ahmed Hosseini",
+   "expected": [
+    "c0419"
+   ],
+   "kind": "english",
+   "lang": "en"
+  },
+  {
+   "heard": "علی رضایی",
+   "expected": [
+    "c0141",
+    "c0248"
+   ],
+   "kind": "finglish_spoken",
+   "lang": "fa"
+  },
+  {
+   "heard": "زنگ بزن به اسفندیار گشتاسبی",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "گیومرث ایلخانی",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "بیستون ورزنده",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "به تهمینه کیانپور زنگ بزن",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "ارژنگ شاهمرادی",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "هرمز بایگان",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "شماره اورمزد تیرانداز رو بگیر",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "شاپور اردلان",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "سودابه کمالوند",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "با ماندانا زرینکلاه تماس بگیر",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "هوشنگ پورنگ",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "کیومرث دولتشاهی",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "زنگ بزن به فریدون سالاری",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "گرشاسب نریمانی",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "منیژه آقاجانی",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "به تهمورث ایرانپور زنگ بزن",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "ایرج دادگر",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "گلرخ پاینده",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "شماره زرتشت بهدین رو بگیر",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "مهرنوش اشرفی",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "رخشنده نیکبخت",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "با کتایون صدری تماس بگیر",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "آذرمیدخت وفادار",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "گشنسب آرمیتا",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "اتصل ب جمعة الفلاسي",
+   "expected": [],
+   "kind": "none",
+   "lang": "ar"
+  },
+  {
+   "heard": "سيف الغافري",
+   "expected": [],
+   "kind": "none",
+   "lang": "ar"
+  },
+  {
+   "heard": "كلم ظافر الرميثي",
+   "expected": [],
+   "kind": "none",
+   "lang": "ar"
+  },
+  {
+   "heard": "بشاير الهاجري",
+   "expected": [],
+   "kind": "none",
+   "lang": "ar"
+  },
+  {
+   "heard": "اتصل على عزام البلوشي",
+   "expected": [],
+   "kind": "none",
+   "lang": "ar"
+  },
+  {
+   "heard": "فواز الصباغ",
+   "expected": [],
+   "kind": "none",
+   "lang": "ar"
+  },
+  {
+   "heard": "call Bartholomew Quigley",
+   "expected": [],
+   "kind": "none",
+   "lang": "en"
+  },
+  {
+   "heard": "Octavia Fenwick",
+   "expected": [],
+   "kind": "none",
+   "lang": "en"
+  },
+  {
+   "heard": "phone Cornelius Blackwood",
+   "expected": [],
+   "kind": "none",
+   "lang": "en"
+  },
+  {
+   "heard": "Ignatius Pemberton",
+   "expected": [],
+   "kind": "none",
+   "lang": "en"
+  },
+  {
+   "heard": "dial Winifred Ashcroft",
+   "expected": [],
+   "kind": "none",
+   "lang": "en"
+  },
+  {
+   "heard": "Ludovic Hargreaves",
+   "expected": [],
+   "kind": "none",
+   "lang": "en"
+  },
+  {
+   "heard": "سلام",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "hello",
+   "expected": [],
+   "kind": "none",
+   "lang": "en"
+  },
+  {
+   "heard": "بله",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "باشه",
+   "expected": [],
+   "kind": "none",
+   "lang": "fa"
+  },
+  {
+   "heard": "okay",
+   "expected": [],
+   "kind": "none",
+   "lang": "en"
+  },
+  {
+   "heard": "مرحبا",
+   "expected": [],
+   "kind": "none",
+   "lang": "ar"
+  }
+ ]
+}

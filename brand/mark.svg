@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 232 624 626" role="img" aria-label="Nidaa">
+  <mask id="bars" maskUnits="userSpaceOnUse" x="200" y="232" width="624" height="626">
+    <rect x="200" y="232" width="624" height="626" fill="#fff"/>
+    <rect x="326" y="412" width="52" height="120" rx="26" fill="#000"/>
+    <rect x="406" y="360" width="52" height="224" rx="26" fill="#000"/>
+    <rect x="566" y="360" width="52" height="224" rx="26" fill="#000"/>
+    <rect x="646" y="412" width="52" height="120" rx="26" fill="#000"/>
+  </mask>
+  <g mask="url(#bars)">
+  <rect x="200" y="232" width="624" height="480" rx="156" fill="#4338CA"/>
+  <polygon points="296,640 296,858 488,680" fill="#4338CA"/>
+  </g>
+  <rect x="486" y="320" width="52" height="304" rx="26" fill="#F59E0B"/>
+</svg>
