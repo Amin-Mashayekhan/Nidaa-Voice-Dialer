@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dialer_core/dialer_core.dart';
 import 'package:dialer_lib/dialer_lib.dart';
@@ -70,8 +72,10 @@ Uri? telUri(String number) {
 
 /// Runs a program and gives its exit code, or null when it is still
 /// running after the time it was given.
-typedef ProgramRunner =
-    Future<int?> Function(String executable, List<String> arguments);
+typedef ProgramRunner = Future<int?> Function(
+  String executable,
+  List<String> arguments,
+);
 
 /// How long the program that opens a link may take. Most return at once;
 /// some (xdg-open without a desktop environment) stay until the program
@@ -91,9 +95,10 @@ Future<int?> runWithLimit(
   // the program.
   unawaited(process.stdout.drain<void>().catchError((Object _) {}));
   unawaited(process.stderr.drain<void>().catchError((Object _) {}));
-  return process.exitCode
+  final code = await process.exitCode
       .then<int?>((code) => code)
       .timeout(limit, onTimeout: () => null);
+  return code;
 }
 
 /// Hands numbers to whatever the system opens "tel:" links with (a phone
