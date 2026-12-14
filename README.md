@@ -15,10 +15,34 @@ and Arabic, right to left where needed.
 | Android 8+ | the phone's address book | the system recogniser, after an opt-in notice | placed directly, with SIM choice; or handed to the phone app |
 | Web | a `.vcf` file you open (kept in memory only) | the browser's speech service, opt-in | `tel:` link |
 | Linux, macOS | a `.vcf` file (its path is remembered, not its content) | typing only for now | `tel:` link |
-| Windows | as Linux (development only) | typing only | `tel:` link |
+| Windows 10/11 | as Linux | typing only | `tel:` link |
 
 Privacy in one line: the Android app has no internet permission; contacts
 stay in memory; only settings and per-contact call counts are saved.
+
+## Download
+
+These links always give the newest build: every push to `master` that
+passes CI publishes a new release ([how](docs/release/automatic-releases.md)).
+
+| Platform | File |
+|---|---|
+| Android (most phones, 64-bit) | [Nidaa-android-arm64.apk](https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/releases/latest/download/Nidaa-android-arm64.apk) |
+| Android (older 32-bit phones) | [Nidaa-android-armv7.apk](https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/releases/latest/download/Nidaa-android-armv7.apk) |
+| Android without the call permission | [Nidaa-android-dial-only-arm64.apk](https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/releases/latest/download/Nidaa-android-dial-only-arm64.apk) |
+| Windows 10/11 (x64) | [Nidaa-windows-x64.zip](https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/releases/latest/download/Nidaa-windows-x64.zip) |
+| macOS 11+ (Apple silicon and Intel) | [Nidaa-macos.zip](https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/releases/latest/download/Nidaa-macos.zip) |
+| Linux (x64) | [Nidaa-linux-x64.tar.gz](https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/releases/latest/download/Nidaa-linux-x64.tar.gz) |
+| Web, to host yourself | [Nidaa-web.zip](https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/releases/latest/download/Nidaa-web.zip) |
+| Web, ready to use (once GitHub Pages is on) | https://amin-mashayekhan.github.io/Nidaa-Voice-Dialer/ |
+
+All releases, with checksums: [releases](https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/releases).
+The desktop builds are not signed yet: on macOS open the app the first time
+with right-click → Open; on Windows choose "More info → Run anyway". On a
+computer the call goes to whatever handles phone links, such as Phone Link
+(Windows, with an Android phone), an iPhone through FaceTime (macOS), or
+KDE Connect or a softphone (Linux): a computer's own SIM or LTE modem has
+no standard way to place voice calls.
 
 ## Layout
 

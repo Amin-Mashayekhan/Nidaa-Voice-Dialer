@@ -59,3 +59,7 @@ to print Persian; `-I` ignores PYTHONIOENCODING.
 - Never add a dependency with native code to `dialer_lib`; platform code
   belongs in `app`.
 - Never commit real contacts. Test data is invented (`seed/`, `test/support`).
+- Releases are automatic (`.github/workflows/release.yml`, after a green
+  `ci` on `master`). Keep its file names and its `name:` unchanged: README
+  links use `releases/latest/download/<file>`, and the run number is the
+  Android build number.

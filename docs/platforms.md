@@ -3,7 +3,7 @@
 What each platform can do. Screens read `PlatformCapabilities`; anything a
 platform lacks is hidden, not greyed out.
 
-| Capability | Android | Web | Linux / macOS | Windows (dev) |
+| Capability | Android | Web | Linux / macOS | Windows |
 |---|---|---|---|---|
 | Contacts | system address book (`READ_CONTACTS`), re-read on change | `.vcf` file, in memory, forgotten when the page closes | `.vcf` file; the **path** is remembered and re-read at start | as Linux |
 | File chooser | — | browser `<input type=file>` | zenity / kdialog; AppleScript on macOS; else a typed path | PowerShell dialog |
@@ -33,3 +33,15 @@ platform lacks is hidden, not greyed out.
 - Desktop speech needs an offline engine (Vosk or sherpa-onnx) and the
   spike A1 to choose one; see [decisions/0002](decisions/0002-speech-engine.md).
 - A web page cannot know whether a `tel:` link was handled.
+- Desktop computers place no calls themselves, even with a SIM or LTE
+  modem: Windows, macOS and Linux offer no standard voice-call API for such
+  modems (most laptop modems carry data only). The `tel:` link goes to the
+  app the user set up for phone links: Phone Link with an Android phone
+  (Windows), an iPhone through FaceTime (macOS), KDE Connect or a SIP
+  softphone (Linux).
+
+## Release files
+
+Every push to `master` that passes CI publishes a GitHub release with fixed
+file names, so `releases/latest/download/<name>` always gives the newest
+build. See [release/automatic-releases.md](release/automatic-releases.md).

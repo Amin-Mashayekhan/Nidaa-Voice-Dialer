@@ -30,8 +30,27 @@ compile/target SDK from Flutter, `minSdk` 26.
   The plan's end-to-end target (90% top-5 on quiet speech) is untested.
 - **Matcher speed on a phone.** Desktop AOT: 45.7 ms median for 5,000
   contacts, 394 ms for 20,000 (plan target: 100 ms for 5,000 on a phone).
+- **CI is red on `master` (found 2026-12-14), so no release is published.**
+  Commit `792ef60` added review tests ahead of their fixes:
+  `packages/dialer_lib/test/match_worker_isolate_test.dart` does not compile
+  (it expects `IsolateMatchWorker(matcher:)`, `debugKillIsolate()`,
+  `debugIsRunning` and a restart after the isolate dies), and
+  `screens_review_test.dart` has 17 failing tests (speech-less texts,
+  permission state before it is known, 3:1 contrast, wider column for large
+  text, import report sentences, font licence, ...). The source changes for
+  them are not in the repository. Fixed since: the missing `dart:async` /
+  `dart:typed_data` imports in `app/lib/src/platform/desktop/desktop_services.dart`
+  (every `app` build failed) and the missing `semantics.dart` import in
+  `screens_review_test.dart`. dialer_core: 85 tests pass; dialer_lib: 61 pass.
 - **Linux and macOS builds** were not run here (Windows machine). CI has jobs
-  for both; CI itself has never run (no repository yet).
+  for both. The repository now exists (branch `master`), but no CI run has
+  been seen from this machine.
+- **The release workflow** (`.github/workflows/release.yml`, see
+  [release/automatic-releases.md](release/automatic-releases.md)) has never
+  run. Checked here: both workflow files parse; the release-notes step was
+  run with fake files; the split-per-abi APK names and the merged-manifest
+  path it relies on come from a local build. Not checked: the macOS, Linux
+  and Windows packaging steps, GitHub Pages deployment, pruning old releases.
 - **Web speech** (Web Speech API) and the `cancel` event of the browser's
   file chooser (older browsers do not fire it: the open-file call then
   waits until another file is chosen).

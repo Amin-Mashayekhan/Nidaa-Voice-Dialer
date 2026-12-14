@@ -3,6 +3,17 @@
 All notable changes. Versions follow semantic versioning; `versionCode`
 in `app/pubspec.yaml` (`+N`) only goes up.
 
+## Unreleased
+
+- Every push to `master` that passes CI publishes a GitHub release with
+  Android (APKs, dial-only APK, app bundle), Windows, macOS, Linux and web
+  files under fixed names; `releases/latest/download/<file>` always gives
+  the newest build. Optional deployment of the web app to GitHub Pages.
+- The build number now comes from the release run number (Android
+  `versionCode`); the version name still comes from `app/pubspec.yaml`.
+- CI runs on `master` (and `main`).
+- هر push به `master` که CI آن سبز شود، ریلیزی در GitHub با فایل‌های اندروید، ویندوز، مک، لینوکس و وب منتشر می‌کند؛ لینک‌های `releases/latest/download` همیشه تازه‌ترین نسخه را می‌دهند.
+
 ## 0.1.0 — 2026-12-08 (first preview, not published)
 
 ### English
