@@ -89,13 +89,19 @@ class ContentWidth extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: AlignmentDirectional.topCenter,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: Breakpoints.maxContent),
-      child: child,
-    ),
-  );
+  Widget build(BuildContext context) {
+    // Larger text gets a wider column, so lines keep their length.
+    final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    return Align(
+      alignment: AlignmentDirectional.topCenter,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: Breakpoints.maxContent * (scale < 1 ? 1 : scale),
+        ),
+        child: child,
+      ),
+    );
+  }
 }
 
 /// A phone number: always left to right, with Latin digits, inside any

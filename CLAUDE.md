@@ -48,6 +48,8 @@ to print Persian; `-I` ignores PYTHONIOENCODING.
 - Platform interfaces: `dialer_lib/lib/src/platform/services.dart`; fakes
   beside it. Real ones: `app/lib/src/platform/{android,web,desktop}` and
   `app/android/app/src/main/kotlin/.../{MainActivity,ContactsReader,SpeechSession,Calls}.kt`.
+- Developer, contact and support details: `dialer_lib/lib/src/app/project_info.dart`
+  (one source for the About page and the privacy notice). App id: `app.nidaa`.
 - Translations: `dialer_lib/lib/l10n/app_{en,fa,ar}.arb`; run `flutter gen-l10n`
   in `packages/dialer_lib` after editing (output is committed, CI compares).
 

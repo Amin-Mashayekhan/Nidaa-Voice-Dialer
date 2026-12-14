@@ -11,7 +11,7 @@ All files here are drafts. They state only the facts you gave. Review them (the 
 
 - Cafe Bazaar and Myket: use the Persian listing (and the English or Arabic one if the store has those languages). Paste each permission line from "Permissions and why" into the permission-reason fields. Put the privacy policy in the store's privacy field and also inside the app.
 - Google Play (maybe later): use the short and full descriptions, the "Data safety answers" for the Data safety form, and a public web address that serves the privacy policy.
-- Public web address for the privacy policy: host the three policy files as web pages and use that address in the stores. [OWNER: website] is where it should live.
+- Public web address for the privacy policy: host the three policy files as web pages and use that address in the stores. GitHub Pages of this repository can serve them (see docs/release/automatic-releases.md).
 
 ## Checklist
 
@@ -24,11 +24,9 @@ All files here are drafts. They state only the facts you gave. Review them (the 
 
 ## Placeholders used
 
-- `[OWNER: company or person name]` (privacy policies, section 1)
-- `[OWNER: address, if you want to publish one]` (privacy policies, section 1)
-- `[OWNER: website]` (privacy policies, section 1)
-- `[OWNER: contact email]` (privacy policies, sections 1 and 10)
 - `[OWNER: date]` (privacy policies, effective date)
-- `[OWNER: hosting details]` (privacy policies, section 4)
+
+Filled from the developer's details (also in `packages/dialer_lib/lib/src/app/project_info.dart`):
+publisher name, website (the GitHub repository), contact email and Telegram, hosting (GitHub).
 - `[OWNER: add any age statement the stores or your lawyer require]` (privacy policies, section 7)
 - `[OWNER: confirm how to tick the Play form for the system speech service, with a lawyer's help]` (listings, data safety section; the Persian and Arabic listings carry the same note in their own language)

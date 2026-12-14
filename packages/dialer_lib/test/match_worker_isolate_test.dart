@@ -20,12 +20,7 @@ MatchResult failingMatcher(
   required Map<String, int> callCounts,
 }) {
   if (hypotheses.first == 'boom') throw StateError('matcher defect');
-  return matchContacts(
-    index,
-    hypotheses,
-    typed: typed,
-    callCounts: callCounts,
-  );
+  return matchContacts(index, hypotheses, typed: typed, callCounts: callCounts);
 }
 
 const Duration _patience = Duration(seconds: 20);
@@ -36,7 +31,11 @@ void main() {
     addTearDown(worker.dispose);
     expect(await worker.setContacts(sampleContacts()).timeout(_patience), 5);
     final result = await worker
-        .match(const ['علی رضایی'], typed: false, callCounts: const {'k-ali': 2})
+        .match(
+          const ['علی رضایی'],
+          typed: false,
+          callCounts: const {'k-ali': 2},
+        )
         .timeout(_patience);
     expect(result.matches.first.contact.key, 'k-ali');
     // What comes back is the whole contact, numbers included.
@@ -96,6 +95,7 @@ void main() {
     try {
       final result = await waiting.timeout(_patience);
       expect(result.matches.first.contact.key, 'k-john');
+      // ignore: avoid_catching_errors, the worker reports a stop as StateError.
     } on StateError {
       // Fine: the caller shows "no match" and the next search works.
     }

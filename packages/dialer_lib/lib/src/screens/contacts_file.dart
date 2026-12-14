@@ -18,14 +18,21 @@ Future<void> openContactsFile(BuildContext context) async {
     if (!context.mounted) return;
     final path = await askForPath(context);
     if (path == null) return;
-    report = await model.addressBook.openPath(path);
+    try {
+      report = await model.addressBook.openPath(path);
+    } on Object catch (e) {
+      // A locked file, a folder, a path to nowhere readable.
+      model.log.warn('typed contacts file unreadable: ${e.runtimeType}');
+      messenger.showSnackBar(SnackBar(content: Text(l10n.importCouldNotOpen)));
+      return;
+    }
     if (report == null) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.addressBookMissing)));
       return;
     }
   } on Object catch (e) {
     model.log.warn('contacts file open failed: ${e.runtimeType}');
-    messenger.showSnackBar(SnackBar(content: Text(l10n.importFailed)));
+    messenger.showSnackBar(SnackBar(content: Text(l10n.importCouldNotOpen)));
     return;
   }
   if (report == null) return;

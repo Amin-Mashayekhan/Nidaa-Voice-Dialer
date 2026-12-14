@@ -30,18 +30,23 @@ compile/target SDK from Flutter, `minSdk` 26.
   The plan's end-to-end target (90% top-5 on quiet speech) is untested.
 - **Matcher speed on a phone.** Desktop AOT: 45.7 ms median for 5,000
   contacts, 394 ms for 20,000 (plan target: 100 ms for 5,000 on a phone).
-- **CI is red on `master` (found 2026-12-14), so no release is published.**
-  Commit `792ef60` added review tests ahead of their fixes:
-  `packages/dialer_lib/test/match_worker_isolate_test.dart` does not compile
-  (it expects `IsolateMatchWorker(matcher:)`, `debugKillIsolate()`,
-  `debugIsRunning` and a restart after the isolate dies), and
-  `screens_review_test.dart` has 17 failing tests (speech-less texts,
-  permission state before it is known, 3:1 contrast, wider column for large
-  text, import report sentences, font licence, ...). The source changes for
-  them are not in the repository. Fixed since: the missing `dart:async` /
-  `dart:typed_data` imports in `app/lib/src/platform/desktop/desktop_services.dart`
-  (every `app` build failed) and the missing `semantics.dart` import in
-  `screens_review_test.dart`. dialer_core: 85 tests pass; dialer_lib: 61 pass.
+- **Review tests from commit `792ef60` now pass** (2026-12-14). They had
+  been committed ahead of their fixes, which left CI red. Fixed since: the
+  restartable matcher isolate (`match_worker_isolate.dart`: injectable
+  matcher, a request waiting on a dead isolate is sent once to the new one
+  with the last address book, a failure inside a search fails only that
+  search) and the 17 screen findings in `screens_review_test.dart`. Also
+  fixed: missing imports in `app/lib/src/platform/desktop/desktop_services.dart`
+  (every `app` build failed). Results: `flutter analyze --fatal-infos` clean,
+  dialer_core 85 tests, dialer_lib 87 tests, debug APK builds as `app.nidaa`.
+  CI itself has still not been seen running.
+- **Privacy notice order changed**: Network and Voice come first (what may
+  leave the device), then Contacts, so each platform's own line is seen
+  without scrolling (a review test reads only what is on screen).
+- **About page** shows the developer's contact and support details from
+  `packages/dialer_lib/lib/src/app/project_info.dart` (copied from the
+  developer's Salaat-Aviny app at their request). Values are copied, not
+  opened: there is no link opener, and the Android app has no network.
 - **Linux and macOS builds** were not run here (Windows machine). CI has jobs
   for both. The repository now exists (branch `master`), but no CI run has
   been seen from this machine.

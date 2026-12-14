@@ -29,6 +29,9 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    # The licence of the bundled font, shown on the licences page.
+    - assets/fonts/OFL.txt
   fonts:
     # Bundled so that no screen ever fetches a font from the network.
     - family: Vazirmatn

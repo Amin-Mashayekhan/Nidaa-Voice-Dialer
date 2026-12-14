@@ -24,6 +24,13 @@ abstract final class BrandColors {
 
   /// A pale indigo for the mark on dark backgrounds.
   static const int mist = 0xFFC7D2FE;
+
+  /// Amber for small marks (the favourite star) on light surfaces: the
+  /// brand amber is too pale there to reach 3:1.
+  static const int amberOnLight = 0xFFB45309;
+
+  /// Amber for small marks on dark surfaces.
+  static const int amberOnDark = 0xFFFBBF24;
 }
 
 /// A rounded rectangle in design units.

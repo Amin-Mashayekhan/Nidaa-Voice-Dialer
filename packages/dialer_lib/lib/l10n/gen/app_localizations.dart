@@ -229,7 +229,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbPrivacyBodyFile.
   ///
   /// In en, this message translates to:
-  /// **'To find the name you say, Nidaa reads a contacts file (.vcf) that you choose. The file is read on this device, kept only in memory while the app is open, and never uploaded.'**
+  /// **'To find the name you look for, Nidaa reads a contacts file (.vcf) that you choose. The file is read on this device, kept only in memory while the app is open, and never uploaded.'**
   String get onbPrivacyBodyFile;
 
   /// No description provided for @onbAgree.
@@ -499,7 +499,7 @@ abstract class AppLocalizations {
   /// No description provided for @importLoaded.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 contact loaded} other{{count} contacts loaded}}'**
+  /// **'{count, plural, =1{1 contact loaded.} other{{count} contacts loaded.}}'**
   String importLoaded(int count);
 
   /// No description provided for @importSkipped.
@@ -997,8 +997,8 @@ abstract class AppLocalizations {
   /// No description provided for @privacyQuestionsBody.
   ///
   /// In en, this message translates to:
-  /// **'Write to us at [OWNER: contact address].'**
-  String get privacyQuestionsBody;
+  /// **'Write to {email}, or on Telegram to {telegram}.'**
+  String privacyQuestionsBody(String email, String telegram);
 
   /// No description provided for @storageWriteFailed.
   ///
@@ -1011,6 +1011,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The settings file was damaged and was set aside. Nidaa started with its default settings.'**
   String get settingsDamaged;
+
+  /// No description provided for @onbWelcomeTitleTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a name. Make the call.'**
+  String get onbWelcomeTitleTyping;
+
+  /// No description provided for @onbWelcomeBodyTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a few letters of the name of the person you want to call, and pick them from a short list.'**
+  String get onbWelcomeBodyTyping;
+
+  /// No description provided for @importCouldNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be opened.'**
+  String get importCouldNotOpen;
+
+  /// No description provided for @permChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get permChecking;
+
+  /// No description provided for @privacyVoiceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'On a computer Nidaa has no speech recognition and never uses the microphone: you type the name.'**
+  String get privacyVoiceNone;
+
+  /// No description provided for @privacyNetworkDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'The app on a computer makes no network connections. Your contacts file is read on this computer and nothing is sent anywhere.'**
+  String get privacyNetworkDesktop;
+
+  /// No description provided for @aboutAuthorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About the developer'**
+  String get aboutAuthorTitle;
+
+  /// No description provided for @aboutAuthorIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Nidaa is made and maintained by an independent developer. Get in touch to report a problem, suggest something or work together.'**
+  String get aboutAuthorIntro;
+
+  /// No description provided for @aboutContactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get aboutContactName;
+
+  /// No description provided for @aboutContactGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub'**
+  String get aboutContactGithub;
+
+  /// No description provided for @aboutContactTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get aboutContactTelegram;
+
+  /// No description provided for @aboutContactEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get aboutContactEmail;
+
+  /// No description provided for @aboutContactPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get aboutContactPhone;
+
+  /// No description provided for @aboutPhoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls and text messages only from Iran. From outside Iran, please use Telegram.'**
+  String get aboutPhoneNote;
+
+  /// No description provided for @aboutLicenceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Nidaa is released under the MIT licence: you may use, change and share it freely.'**
+  String get aboutLicenceNote;
+
+  /// No description provided for @aboutCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get aboutCopy;
+
+  /// No description provided for @aboutCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied.'**
+  String get aboutCopied;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the project'**
+  String get supportTitle;
+
+  /// No description provided for @supportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Nidaa is free, has no ads, needs no account and keeps no feature behind a payment. If it is useful to you and you would like to help it keep growing, you can use one of the ways below. Support is entirely optional and any amount is appreciated.'**
+  String get supportIntro;
+
+  /// No description provided for @supportCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Iranian bank card'**
+  String get supportCardTitle;
+
+  /// No description provided for @supportCardCountries.
+  ///
+  /// In en, this message translates to:
+  /// **'Iran only: Iranian bank cards on the Shetab network. It cannot be paid from outside Iran; use the cryptocurrency option instead.'**
+  String get supportCardCountries;
+
+  /// No description provided for @supportCardNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Card number'**
+  String get supportCardNumberLabel;
+
+  /// No description provided for @supportCryptoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'USDT (Tether) cryptocurrency'**
+  String get supportCryptoTitle;
+
+  /// No description provided for @supportCryptoCountries.
+  ///
+  /// In en, this message translates to:
+  /// **'All countries: from anywhere a crypto wallet or exchange is available, with no bank card needed.'**
+  String get supportCryptoCountries;
+
+  /// No description provided for @supportCryptoNetworkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get supportCryptoNetworkLabel;
+
+  /// No description provided for @supportCryptoNetworkValue.
+  ///
+  /// In en, this message translates to:
+  /// **'BEP20 (BNB Smart Chain, also called BSC)'**
+  String get supportCryptoNetworkValue;
+
+  /// No description provided for @supportCryptoAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet address'**
+  String get supportCryptoAddressLabel;
+
+  /// No description provided for @supportCryptoWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Send only USDT over the BEP20 network. Sending another coin, or using another network, to this address loses the money.'**
+  String get supportCryptoWarning;
+
+  /// No description provided for @supportCheckNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Before paying, compare the number or address with the project\'s official page on GitHub. Thank you for your support.'**
+  String get supportCheckNote;
+
+  /// No description provided for @contributeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribute'**
+  String get contributeTitle;
+
+  /// No description provided for @contributeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Nidaa\'s code is on GitHub and every kind of help is welcome. Ways to take part:'**
+  String get contributeIntro;
+
+  /// No description provided for @contributeWayIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a bug or an idea: open an Issue on GitHub and attach the version and the diagnostics report from this page (it holds no names, numbers or anything you said).'**
+  String get contributeWayIssues;
+
+  /// No description provided for @contributeWayCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code: fork the repository, make the change on a branch, run the tests and send a Pull Request. Build and test steps are in the README.'**
+  String get contributeWayCode;
+
+  /// No description provided for @contributeWayTranslate.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation: the app\'s texts are in packages/dialer_lib/lib/l10n. Send a fix or a new language; a review by a native speaker is very valuable.'**
+  String get contributeWayTranslate;
+
+  /// No description provided for @contributeWayTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing: try Nidaa on phones from different makers, with one or two SIM cards and with names in your language, and report what you see.'**
+  String get contributeWayTest;
+
+  /// No description provided for @contributeRepoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code repository'**
+  String get contributeRepoLabel;
+
+  /// No description provided for @contributeIssuesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bugs and ideas'**
+  String get contributeIssuesLabel;
 }
 
 class _AppLocalizationsDelegate

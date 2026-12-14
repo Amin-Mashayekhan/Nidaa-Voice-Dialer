@@ -77,7 +77,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbPrivacyBodyFile =>
-      'To find the name you say, Nidaa reads a contacts file (.vcf) that you choose. The file is read on this device, kept only in memory while the app is open, and never uploaded.';
+      'To find the name you look for, Nidaa reads a contacts file (.vcf) that you choose. The file is read on this device, kept only in memory while the app is open, and never uploaded.';
 
   @override
   String get onbAgree => 'Agree and continue';
@@ -247,8 +247,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count contacts loaded',
-      one: '1 contact loaded',
+      other: '$count contacts loaded.',
+      one: '1 contact loaded.',
     );
     return '$_temp0';
   }
@@ -547,7 +547,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyQuestionsHeading => 'Questions';
 
   @override
-  String get privacyQuestionsBody => 'Write to us at [OWNER: contact address].';
+  String privacyQuestionsBody(String email, String telegram) {
+    return 'Write to $email, or on Telegram to $telegram.';
+  }
 
   @override
   String get storageWriteFailed =>
@@ -556,4 +558,132 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsDamaged =>
       'The settings file was damaged and was set aside. Nidaa started with its default settings.';
+
+  @override
+  String get onbWelcomeTitleTyping => 'Type a name. Make the call.';
+
+  @override
+  String get onbWelcomeBodyTyping =>
+      'Type a few letters of the name of the person you want to call, and pick them from a short list.';
+
+  @override
+  String get importCouldNotOpen => 'This file could not be opened.';
+
+  @override
+  String get permChecking => 'Checking…';
+
+  @override
+  String get privacyVoiceNone =>
+      'On a computer Nidaa has no speech recognition and never uses the microphone: you type the name.';
+
+  @override
+  String get privacyNetworkDesktop =>
+      'The app on a computer makes no network connections. Your contacts file is read on this computer and nothing is sent anywhere.';
+
+  @override
+  String get aboutAuthorTitle => 'About the developer';
+
+  @override
+  String get aboutAuthorIntro =>
+      'Nidaa is made and maintained by an independent developer. Get in touch to report a problem, suggest something or work together.';
+
+  @override
+  String get aboutContactName => 'Name';
+
+  @override
+  String get aboutContactGithub => 'GitHub';
+
+  @override
+  String get aboutContactTelegram => 'Telegram';
+
+  @override
+  String get aboutContactEmail => 'Email';
+
+  @override
+  String get aboutContactPhone => 'Mobile';
+
+  @override
+  String get aboutPhoneNote =>
+      'Calls and text messages only from Iran. From outside Iran, please use Telegram.';
+
+  @override
+  String get aboutLicenceNote =>
+      'Nidaa is released under the MIT licence: you may use, change and share it freely.';
+
+  @override
+  String get aboutCopy => 'Copy';
+
+  @override
+  String get aboutCopied => 'Copied.';
+
+  @override
+  String get supportTitle => 'Support the project';
+
+  @override
+  String get supportIntro =>
+      'Nidaa is free, has no ads, needs no account and keeps no feature behind a payment. If it is useful to you and you would like to help it keep growing, you can use one of the ways below. Support is entirely optional and any amount is appreciated.';
+
+  @override
+  String get supportCardTitle => 'Iranian bank card';
+
+  @override
+  String get supportCardCountries =>
+      'Iran only: Iranian bank cards on the Shetab network. It cannot be paid from outside Iran; use the cryptocurrency option instead.';
+
+  @override
+  String get supportCardNumberLabel => 'Card number';
+
+  @override
+  String get supportCryptoTitle => 'USDT (Tether) cryptocurrency';
+
+  @override
+  String get supportCryptoCountries =>
+      'All countries: from anywhere a crypto wallet or exchange is available, with no bank card needed.';
+
+  @override
+  String get supportCryptoNetworkLabel => 'Network';
+
+  @override
+  String get supportCryptoNetworkValue =>
+      'BEP20 (BNB Smart Chain, also called BSC)';
+
+  @override
+  String get supportCryptoAddressLabel => 'Wallet address';
+
+  @override
+  String get supportCryptoWarning =>
+      'Send only USDT over the BEP20 network. Sending another coin, or using another network, to this address loses the money.';
+
+  @override
+  String get supportCheckNote =>
+      'Before paying, compare the number or address with the project\'s official page on GitHub. Thank you for your support.';
+
+  @override
+  String get contributeTitle => 'Contribute';
+
+  @override
+  String get contributeIntro =>
+      'Nidaa\'s code is on GitHub and every kind of help is welcome. Ways to take part:';
+
+  @override
+  String get contributeWayIssues =>
+      'Report a bug or an idea: open an Issue on GitHub and attach the version and the diagnostics report from this page (it holds no names, numbers or anything you said).';
+
+  @override
+  String get contributeWayCode =>
+      'Code: fork the repository, make the change on a branch, run the tests and send a Pull Request. Build and test steps are in the README.';
+
+  @override
+  String get contributeWayTranslate =>
+      'Translation: the app\'s texts are in packages/dialer_lib/lib/l10n. Send a fix or a new language; a review by a native speaker is very valuable.';
+
+  @override
+  String get contributeWayTest =>
+      'Testing: try Nidaa on phones from different makers, with one or two SIM cards and with names in your language, and report what you see.';
+
+  @override
+  String get contributeRepoLabel => 'Code repository';
+
+  @override
+  String get contributeIssuesLabel => 'Bugs and ideas';
 }

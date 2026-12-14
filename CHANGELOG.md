@@ -12,6 +12,22 @@ in `app/pubspec.yaml` (`+N`) only goes up.
 - The build number now comes from the release run number (Android
   `versionCode`); the version name still comes from `app/pubspec.yaml`.
 - CI runs on `master` (and `main`).
+- Application id `app.nidaa` (Android, macOS, Linux); Kotlin package
+  `app.nidaa`. MIT licence.
+- About: the developer's contact details, ways to support the project and
+  to contribute (each value can be copied). The privacy notice names the
+  contact address and tells each platform about itself (no network on a
+  computer, no speech where there is none).
+- Fixes from review: the matcher isolate restarts after a crash and a
+  failure in one search fails that search only; a screen reader can press
+  the microphone; speaking clears typed text; two quick taps ask for the
+  microphone once; a double tap in the introduction cannot agree to the
+  notice; the search field rests during the call steps; settings say when
+  no speech service exists and do not show "not allowed" before a
+  permission is known; an unreadable typed path gives a message; the star
+  and the stop icon reach 3:1 contrast; larger text gets a wider column;
+  the font licence is bundled; import messages are whole sentences.
+- About، مشخصات تماس سازنده، راه‌های حمایت مالی و مشارکت را نشان می‌دهد. شناسهٔ اپ `app.nidaa` شد و ایرادهای بازبینی رفع شد.
 - هر push به `master` که CI آن سبز شود، ریلیزی در GitHub با فایل‌های اندروید، ویندوز، مک، لینوکس و وب منتشر می‌کند؛ لینک‌های `releases/latest/download` همیشه تازه‌ترین نسخه را می‌دهند.
 
 ## 0.1.0 — 2026-12-08 (first preview, not published)

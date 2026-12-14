@@ -1,5 +1,6 @@
 import 'package:dialer_lib/l10n/gen/app_localizations.dart';
 import 'package:dialer_lib/src/app/scope.dart';
+import 'package:dialer_lib/src/screens/about_cards.dart';
 import 'package:dialer_lib/src/ui/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -64,6 +65,9 @@ class AboutScreen extends StatelessWidget {
                 ),
               ),
             ),
+            const AuthorCard(),
+            const SupportCard(),
+            const ContributeCard(),
             const SizedBox(height: 16),
             ListTile(
               contentPadding: EdgeInsets.zero,

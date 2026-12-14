@@ -89,13 +89,15 @@ void main() {
     expect(store.folder.existsSync(), isFalse);
   });
 
-  test('a file that is not text fails the read, and can be set aside', () async {
-    await store.write('settings', 'x');
-    File(
-      '${store.folder.path}${Platform.pathSeparator}settings.json',
-    ).writeAsBytesSync([0x7b, 0xff, 0xfe, 0x7d]);
-    await expectLater(store.read('settings'), throwsA(isA<Exception>()));
-    await store.setAside('settings');
-    expect(names(), ['settings.json.damaged-1']);
-  });
+  test(
+    'a file that is not text fails the read, and can be set aside',
+    () async {
+      await store.write('settings', 'x');
+      File('${store.folder.path}${Platform.pathSeparator}settings.json')
+          .writeAsBytesSync([0x7b, 0xff, 0xfe, 0x7d]);
+      await expectLater(store.read('settings'), throwsA(isA<Exception>()));
+      await store.setAside('settings');
+      expect(names(), ['settings.json.damaged-1']);
+    },
+  );
 }

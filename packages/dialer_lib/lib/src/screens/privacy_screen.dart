@@ -1,5 +1,7 @@
 import 'package:dialer_lib/l10n/gen/app_localizations.dart';
+import 'package:dialer_lib/src/app/project_info.dart';
 import 'package:dialer_lib/src/app/scope.dart';
+import 'package:dialer_lib/src/platform/services.dart';
 import 'package:dialer_lib/src/ui/widgets.dart';
 import 'package:flutter/material.dart';
 
@@ -13,18 +15,34 @@ class PrivacyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final model = AppScope.of(context);
-    final readsDevice = model.services.capabilities.readsAddressBook;
+    final caps = model.services.capabilities;
     final theme = Theme.of(context);
+    // Each platform is told about itself: the Android app has no internet
+    // permission, the web version is a page from a server, and the app on
+    // a computer has neither speech nor network.
+    final network = caps.readsAddressBook
+        ? l10n.privacyNetworkDevice
+        : caps.speechKind == SpeechKind.browser
+        ? l10n.privacyNetworkWeb
+        : l10n.privacyNetworkDesktop;
+    final voice = caps.speechKind == SpeechKind.none
+        ? l10n.privacyVoiceNone
+        : l10n.privacyVoiceBody;
+    // First what may leave the device (nothing; the voice, where speech is
+    // on), seen without scrolling; then what is read and kept.
     final sections = [
+      (l10n.privacyNetworkHeading, network),
+      (l10n.privacyVoiceHeading, voice),
       (l10n.privacyContactsHeading, l10n.privacyContactsBody),
-      (l10n.privacyVoiceHeading, l10n.privacyVoiceBody),
       (l10n.privacyCallsHeading, l10n.privacyCallsBody),
-      (
-        l10n.privacyNetworkHeading,
-        readsDevice ? l10n.privacyNetworkDevice : l10n.privacyNetworkWeb,
-      ),
       (l10n.privacyStorageHeading, l10n.privacyStorageBody),
-      (l10n.privacyQuestionsHeading, l10n.privacyQuestionsBody),
+      (
+        l10n.privacyQuestionsHeading,
+        l10n.privacyQuestionsBody(
+          ProjectInfo.authorEmail,
+          ProjectInfo.authorTelegram,
+        ),
+      ),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(l10n.privacyTitle)),

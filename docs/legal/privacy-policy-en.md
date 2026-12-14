@@ -6,7 +6,7 @@ Effective date: [OWNER: date]
 
 ## 1. Who we are
 
-Nidaa ("the app") is published by [OWNER: company or person name], [OWNER: address, if you want to publish one]. Website: [OWNER: website]. Contact: [OWNER: contact email].
+Nidaa ("the app") is published by Mohammad Amin Mashayekhan, an independent developer. Website: https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer. Contact: amin.mashayekhan@gmail.com (Telegram: @Amin_NiceDesign).
 
 ## 2. What the app reads and why
 
@@ -27,7 +27,7 @@ The app has no account, no ads, no analytics, no crash-reporting service and no 
 
 - By the app: nothing. The Android app has no internet permission.
 - Speech service: if you turn speech on, your voice goes to the speech service of your device (on Android, the system's recognizer, for example Google's) or of your browser. That service may send the recording to its maker's servers. This is handled by that service under its own terms and privacy policy, not by the app.
-- Web version: the page is loaded from a server like any website. That server's normal access logs belong to the host: [OWNER: hosting details]. The contacts file is read in your browser and is never uploaded.
+- Web version: the page is loaded from a server like any website. That server's normal access logs belong to the host: GitHub (GitHub Pages and GitHub Releases, run by GitHub, Inc.). The contacts file is read in your browser and is never uploaded.
 - Calls: when you place a call, your phone or system app handles it. Calls cost what your operator charges.
 
 ## 5. Permissions (Android)
@@ -57,4 +57,6 @@ If this policy changes, the in-app privacy notice changes with it, and the app a
 
 ## 10. Contact
 
-[OWNER: contact email]
+Email: amin.mashayekhan@gmail.com
+Telegram: @Amin_NiceDesign
+Bugs and questions: https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/issues

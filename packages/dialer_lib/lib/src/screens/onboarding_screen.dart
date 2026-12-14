@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:dialer_core/dialer_core.dart';
 import 'package:dialer_lib/l10n/gen/app_localizations.dart';
 import 'package:dialer_lib/src/app/scope.dart';
+import 'package:dialer_lib/src/platform/services.dart';
 import 'package:dialer_lib/src/screens/privacy_screen.dart';
 import 'package:dialer_lib/src/ui/widgets.dart';
 import 'package:flutter/material.dart';
@@ -21,28 +24,51 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int _page = 0;
   bool _accepting = false;
 
+  /// A page is turning: taps on the buttons are ignored until it rests, so
+  /// a double tap on "continue" cannot reach "agree" on the next page.
+  bool _turning = false;
+  Timer? _rest;
+
+  /// How long the buttons stay still after a page turn without animation.
+  static const Duration _restAfterJump = Duration(milliseconds: 400);
+  static const Duration _turnDuration = Duration(milliseconds: 280);
+
   @override
   void dispose() {
+    _rest?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
   void _go(int page) {
-    setState(() => _page = page);
-    final reduce = MediaQuery.disableAnimationsOf(context);
-    if (reduce) {
+    if (_turning) return;
+    setState(() {
+      _page = page;
+      _turning = true;
+    });
+    if (MediaQuery.disableAnimationsOf(context)) {
       _controller.jumpToPage(page);
+      _rest?.cancel();
+      _rest = Timer(_restAfterJump, _rested);
     } else {
-      _controller.animateToPage(
-        page,
-        duration: const Duration(milliseconds: 280),
-        curve: Curves.easeOutCubic,
+      unawaited(
+        _controller
+            .animateToPage(
+              page,
+              duration: _turnDuration,
+              curve: Curves.easeOutCubic,
+            )
+            .whenComplete(_rested),
       );
     }
   }
 
+  void _rested() {
+    if (mounted) setState(() => _turning = false);
+  }
+
   Future<void> _accept() async {
-    if (_accepting) return;
+    if (_accepting || _turning) return;
     setState(() => _accepting = true);
     await AppScope.of(context).acceptPrivacy();
   }
@@ -51,7 +77,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final model = AppScope.of(context);
-    final fromFile = model.services.capabilities.opensContactsFile;
+    final caps = model.services.capabilities;
+    final fromFile = caps.opensContactsFile;
+    // Where no speech service can exist, the introduction speaks of typing.
+    final typing = caps.speechKind == SpeechKind.none;
     final last = _page == _pages - 1;
     return PopScope(
       canPop: _page == 0,
@@ -84,8 +113,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     children: [
                       _Page(
                         top: const BrandMark(size: 112),
-                        title: l10n.onbWelcomeTitle,
-                        body: l10n.onbWelcomeBody,
+                        title: typing
+                            ? l10n.onbWelcomeTitleTyping
+                            : l10n.onbWelcomeTitle,
+                        body: typing
+                            ? l10n.onbWelcomeBodyTyping
+                            : l10n.onbWelcomeBody,
                       ),
                       _Page(
                         top: const _PageIcon(Icons.touch_app_outlined),

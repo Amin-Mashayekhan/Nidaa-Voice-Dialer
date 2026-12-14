@@ -9,6 +9,7 @@ import 'package:dialer_lib/src/screens/settings_screen.dart';
 import 'package:dialer_lib/src/state/address_book_controller.dart';
 import 'package:dialer_lib/src/state/dialer_controller.dart';
 import 'package:dialer_lib/src/ui/dialogs.dart';
+import 'package:dialer_lib/src/ui/theme.dart';
 import 'package:dialer_lib/src/ui/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -27,6 +28,10 @@ class _HomeScreenState extends State<HomeScreen> {
   late final AppLifecycleListener _lifecycle;
   bool _speechExists = true;
   String? _checkedTag;
+
+  /// A microphone press is being handled (the system may be asking for the
+  /// permission): a second press waits for it instead of asking again.
+  bool _micBusy = false;
 
   @override
   void initState() {
@@ -103,6 +108,10 @@ class _HomeScreenState extends State<HomeScreen> {
         _search.text.isNotEmpty) {
       _search.clear();
     }
+    // Speaking replaces what was typed.
+    if (state.phase is Listening && _search.text.isNotEmpty) {
+      _search.clear();
+    }
     final notice = state.notice;
     final extra = dialer.controllerNotice;
     if (notice == null && extra == null) return;
@@ -126,6 +135,17 @@ class _HomeScreenState extends State<HomeScreen> {
       dialer.send(const CancelPressed());
       return;
     }
+    if (_micBusy) return;
+    _micBusy = true;
+    try {
+      await _startListening();
+    } finally {
+      _micBusy = false;
+    }
+  }
+
+  Future<void> _startListening() async {
+    final dialer = _model.dialer;
     FocusScope.of(context).unfocus();
     var answer = await dialer.micPressed();
     if (!mounted) return;
@@ -164,7 +184,10 @@ class _HomeScreenState extends State<HomeScreen> {
         final book = _model.addressBook;
         final phase = _model.dialer.state.phase;
         final ready = book.isReady;
-        final showMic = ready && _speechExists;
+        // In the call steps typing is dropped and the microphone does
+        // nothing, so neither is offered; after a failed call both are.
+        final resting = phase is CallPhase && phase is! CallFailed;
+        final showMic = ready && _speechExists && !resting;
         return PopScope(
           canPop: phase is Idle,
           onPopInvokedWithResult: (didPop, _) {
@@ -204,7 +227,7 @@ class _HomeScreenState extends State<HomeScreen> {
             body: SafeArea(
               child: ContentWidth(
                 child: ready
-                    ? _dialerBody(context, phase)
+                    ? _dialerBody(context, phase, resting: resting)
                     : _AddressBookPanel(book: book),
               ),
             ),
@@ -214,7 +237,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _dialerBody(BuildContext context, DialerPhase phase) {
+  Widget _dialerBody(
+    BuildContext context,
+    DialerPhase phase, {
+    required bool resting,
+  }) {
     final l10n = AppLocalizations.of(context);
     return Column(
       children: [
@@ -222,6 +249,7 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: TextField(
             controller: _search,
+            readOnly: resting,
             onChanged: _model.dialer.typed,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
@@ -229,7 +257,7 @@ class _HomeScreenState extends State<HomeScreen> {
               prefixIcon: const Icon(Icons.search),
               suffixIcon: ListenableBuilder(
                 listenable: _search,
-                builder: (context, _) => _search.text.isEmpty
+                builder: (context, _) => _search.text.isEmpty || resting
                     ? const SizedBox.shrink()
                     : IconButton(
                         tooltip: l10n.clearSearch,
@@ -385,6 +413,9 @@ class _MicButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: listening ? l10n.micStop : l10n.micSpeak,
+      // The button's own semantics are excluded for one clear label, so
+      // the tap action is given here.
+      onTap: onPressed,
       excludeSemantics: true,
       child: SizedBox(
         width: 80,
@@ -462,7 +493,7 @@ class _ResultsList extends StatelessWidget {
                 Icon(
                   Icons.star,
                   semanticLabel: l10n.starred,
-                  color: Theme.of(context).colorScheme.tertiary,
+                  color: starColor(Theme.of(context).brightness),
                 ),
               IconButton(
                 tooltip: l10n.copyNumber,

@@ -25,6 +25,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   late final AppLifecycleListener _lifecycle;
   Map<AppPermission, PermissionState> _permissions = const {};
 
+  /// Whether a speech service exists here at all; null until known.
+  bool? _speechExists;
+
   @override
   void initState() {
     super.initState();
@@ -34,6 +37,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       onResume: () => unawaited(_readPermissions()),
     );
     unawaited(_readPermissions());
+    unawaited(_checkSpeech());
+  }
+
+  /// Only "no service at all" hides the switch; a missing language is said
+  /// when the person tries to speak.
+  Future<void> _checkSpeech() async {
+    if (_model.services.capabilities.speechKind == SpeechKind.none) return;
+    SpeechAvailability answer;
+    try {
+      answer = await _model.services.speech.availability(
+        _model.speechLanguageTag,
+      );
+    } on Object catch (e) {
+      _model.log.warn('speech availability failed: ${e.runtimeType}');
+      answer = SpeechAvailability.unavailable;
+    }
+    if (mounted) {
+      setState(() => _speechExists = answer != SpeechAvailability.unavailable);
+    }
   }
 
   @override
@@ -122,7 +144,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     if (v != null) _model.settings.setTheme(v);
                   },
                 ),
-                if (caps.speechKind != SpeechKind.none) ...[
+                if (caps.speechKind != SpeechKind.none &&
+                    _speechExists == false) ...[
+                  const Divider(),
+                  ListTile(
+                    leading: const Icon(Icons.mic_off_outlined),
+                    title: Text(l10n.settingsSpeech),
+                    subtitle: Text(l10n.speechNotAvailableHere),
+                  ),
+                ],
+                if (caps.speechKind != SpeechKind.none &&
+                    _speechExists == true) ...[
                   const Divider(),
                   SwitchListTile(
                     secondary: const Icon(Icons.mic_none),
@@ -170,10 +202,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         AppPermission.microphone => l10n.permMicrophone,
                         AppPermission.phone => l10n.permPhone,
                       }),
+                      // Not "not allowed" before the system has answered.
                       subtitle: Text(switch (_permissions[p]) {
                         PermissionState.granted => l10n.permGranted,
                         PermissionState.deniedForever => l10n.permDeniedForever,
-                        PermissionState.denied || null => l10n.permDenied,
+                        PermissionState.denied => l10n.permDenied,
+                        null => l10n.permChecking,
                       }),
                       trailing: const Icon(Icons.open_in_new),
                       onTap: () => unawaited(

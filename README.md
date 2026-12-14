@@ -71,3 +71,32 @@ flutter analyze --fatal-infos
 Start with [docs/PROGRESS.md](docs/PROGRESS.md) for what is done and what is
 not, and [docs/owner-tasks.md](docs/owner-tasks.md) for what only the owner
 can do.
+
+## Contact
+
+Nidaa is made by Mohammad Amin Mashayekhan (محمد امین مشایخان), an
+independent developer.
+
+| Way | Contact |
+|---|---|
+| Bugs and ideas | [Issues](https://github.com/Amin-Mashayekhan/Nidaa-Voice-Dialer/issues) (attach the diagnostics report from the About page: it holds no names, numbers or speech) |
+| Email | amin.mashayekhan@gmail.com |
+| Telegram | [@Amin_NiceDesign](https://t.me/Amin_NiceDesign) (the way to reach me from anywhere) |
+| GitHub | [Amin-Mashayekhan](https://github.com/Amin-Mashayekhan) |
+
+## Support the project
+
+Nidaa is free, has no ads, needs no account and keeps no feature behind a
+payment. If you would like to help it grow:
+
+- **Iranian bank card** (Shetab, from inside Iran only): `6219 8618 3801 9973`
+- **USDT (Tether) on BEP20** (BNB Smart Chain, from anywhere): `0x4319c7ad3dd5099d93f8128b68494486b01bede1`.
+  Send only USDT over BEP20; another coin or network loses the money.
+
+The same details are in the app (Settings → About). Before paying, compare
+them with this page.
+
+## Licence
+
+[MIT](LICENSE). The Vazirmatn font keeps its SIL Open Font License
+(`packages/dialer_lib/assets/fonts/OFL.txt`).

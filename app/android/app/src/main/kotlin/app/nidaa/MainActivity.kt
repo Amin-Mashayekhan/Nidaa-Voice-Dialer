@@ -1,4 +1,4 @@
-package com.example.voice_dialer
+package app.nidaa
 
 import android.Manifest
 import android.content.ActivityNotFoundException

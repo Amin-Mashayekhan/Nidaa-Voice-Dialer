@@ -1,4 +1,4 @@
-package com.example.voice_dialer
+package app.nidaa
 
 import android.annotation.TargetApi
 import android.content.Context

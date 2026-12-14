@@ -1,5 +1,6 @@
 import 'package:dialer_core/dialer_core.dart';
 import 'package:dialer_lib/dialer_lib.dart';
+import 'package:dialer_lib/src/screens/about_screen.dart';
 import 'package:dialer_lib/src/screens/home_screen.dart';
 import 'package:dialer_lib/src/screens/onboarding_screen.dart';
 import 'package:dialer_lib/src/screens/settings_screen.dart';
@@ -139,6 +140,30 @@ void main() {
           await tester.tap(find.byIcon(Icons.settings_outlined));
           await tester.pumpAndSettle();
           expect(find.byType(SettingsScreen), findsOneWidget);
+
+          // About, scrolled to the end step by step so every card is laid
+          // out (contact and support details, long addresses).
+          await tester.scrollUntilVisible(
+            find.byIcon(Icons.info_outline),
+            200,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await tester.tap(find.byIcon(Icons.info_outline));
+          await tester.pumpAndSettle();
+          expect(find.byType(AboutScreen), findsOneWidget);
+          // The page's own list. With large text on a small screen it is
+          // long: up to 20,000 pixels are allowed.
+          await tester.scrollUntilVisible(
+            find.byIcon(Icons.description_outlined),
+            200,
+            maxScrolls: 100,
+            scrollable: find
+                .descendant(
+                  of: find.byType(AboutScreen),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          );
         },
       );
     }

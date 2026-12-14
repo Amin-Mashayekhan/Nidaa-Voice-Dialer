@@ -14,6 +14,9 @@ abstract final class AppTheme {
       seedColor: const Color(BrandColors.indigo),
       brightness: brightness,
       tertiary: const Color(BrandColors.amber),
+      // The generated colour is too pale on amber (the stop icon of the
+      // listening button); ink reads at more than 7:1.
+      onTertiary: const Color(BrandColors.ink),
     );
     final base = ThemeData(
       useMaterial3: true,
@@ -58,6 +61,13 @@ abstract final class AppTheme {
     );
   }
 }
+
+/// The favourite star: at least 3:1 against the surface in both themes.
+Color starColor(Brightness brightness) => Color(
+  brightness == Brightness.light
+      ? BrandColors.amberOnLight
+      : BrandColors.amberOnDark,
+);
 
 /// Widths at which the layout changes, in logical pixels at normal text
 /// size. Multiplied by the text scale where used, because large text makes

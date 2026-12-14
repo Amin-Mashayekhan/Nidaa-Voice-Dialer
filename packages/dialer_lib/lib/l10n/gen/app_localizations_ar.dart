@@ -77,7 +77,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onbPrivacyBodyFile =>
-      'للعثور على الاسم الذي تقوله، يقرأ نداء ملف جهات اتصال (.vcf) تختاره أنت. يُقرأ الملف على هذا الجهاز، ويبقى في الذاكرة فقط ما دام التطبيق مفتوحًا، ولا يُرفع أبدًا.';
+      'للعثور على الاسم الذي تبحث عنه، يقرأ نداء ملف جهات اتصال (.vcf) تختاره أنت. يُقرأ الملف على هذا الجهاز، ويبقى في الذاكرة فقط ما دام التطبيق مفتوحًا، ولا يُرفع أبدًا.';
 
   @override
   String get onbAgree => 'أوافق وأتابع';
@@ -251,12 +251,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'تم تحميل $count جهة اتصال',
-      many: 'تم تحميل $count جهة اتصال',
-      few: 'تم تحميل $count جهات اتصال',
-      two: 'تم تحميل جهتي اتصال',
-      one: 'تم تحميل جهة اتصال واحدة',
-      zero: 'لم يتم تحميل أي جهة اتصال',
+      other: 'تم تحميل $count جهة اتصال.',
+      many: 'تم تحميل $count جهة اتصال.',
+      few: 'تم تحميل $count جهات اتصال.',
+      two: 'تم تحميل جهتي اتصال.',
+      one: 'تم تحميل جهة اتصال واحدة.',
+      zero: 'لم يتم تحميل أي جهة اتصال.',
     );
     return '$_temp0';
   }
@@ -563,7 +563,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacyQuestionsHeading => 'أسئلة';
 
   @override
-  String get privacyQuestionsBody => 'راسلنا على [OWNER: contact address].';
+  String privacyQuestionsBody(String email, String telegram) {
+    return 'راسلنا على $email، أو على تيليجرام عبر $telegram.';
+  }
 
   @override
   String get storageWriteFailed =>
@@ -572,4 +574,132 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settingsDamaged =>
       'كان ملف الإعدادات تالفًا فتم وضعه جانبًا. بدأ نداء بإعداداته الافتراضية.';
+
+  @override
+  String get onbWelcomeTitleTyping => 'اكتب الاسم. وأجرِ المكالمة.';
+
+  @override
+  String get onbWelcomeBodyTyping =>
+      'اكتب بضعة أحرف من اسم الشخص الذي تريد الاتصال به، ثم اخترْه من قائمة قصيرة.';
+
+  @override
+  String get importCouldNotOpen => 'تعذّر فتح هذا الملف.';
+
+  @override
+  String get permChecking => 'جارٍ التحقق…';
+
+  @override
+  String get privacyVoiceNone =>
+      'لا يتعرّف نداء على الكلام في الحاسوب ولا يستخدم الميكروفون أبدًا: تكتب الاسم بنفسك.';
+
+  @override
+  String get privacyNetworkDesktop =>
+      'لا يجري التطبيق على الحاسوب أي اتصال بالشبكة. يُقرأ ملف جهات اتصالك على هذا الحاسوب ولا يُرسل أي شيء إلى أي مكان.';
+
+  @override
+  String get aboutAuthorTitle => 'عن المطوّر';
+
+  @override
+  String get aboutAuthorIntro =>
+      'يطوّر نداء ويصونه مطوّر مستقل. تواصل معه للإبلاغ عن مشكلة أو لاقتراح فكرة أو للتعاون.';
+
+  @override
+  String get aboutContactName => 'الاسم';
+
+  @override
+  String get aboutContactGithub => 'GitHub';
+
+  @override
+  String get aboutContactTelegram => 'تيليجرام';
+
+  @override
+  String get aboutContactEmail => 'البريد الإلكتروني';
+
+  @override
+  String get aboutContactPhone => 'الجوال';
+
+  @override
+  String get aboutPhoneNote =>
+      'المكالمات والرسائل النصية من داخل إيران فقط. من خارج إيران استخدم تيليجرام فقط.';
+
+  @override
+  String get aboutLicenceNote =>
+      'يُنشر نداء برخصة MIT: يمكنك استخدامه وتعديله ومشاركته بحرية.';
+
+  @override
+  String get aboutCopy => 'نسخ';
+
+  @override
+  String get aboutCopied => 'تم النسخ.';
+
+  @override
+  String get supportTitle => 'ادعم المشروع';
+
+  @override
+  String get supportIntro =>
+      'نداء مجاني وبلا إعلانات ولا يحتاج إلى حساب ولا يحجب أي ميزة خلف الدفع. إذا كان مفيدًا لك وتود مساعدته على مواصلة النمو، فيمكنك استخدام إحدى الطرق أدناه. الدعم اختياري تمامًا وأي مبلغ موضع تقدير.';
+
+  @override
+  String get supportCardTitle => 'بطاقة مصرفية إيرانية';
+
+  @override
+  String get supportCardCountries =>
+      'إيران فقط: بطاقات المصارف الإيرانية على شبكة Shetab. لا يمكن الدفع بها من خارج إيران؛ استخدم خيار العملة المشفرة بدلًا منها.';
+
+  @override
+  String get supportCardNumberLabel => 'رقم البطاقة';
+
+  @override
+  String get supportCryptoTitle => 'العملة المشفرة USDT (تيثر)';
+
+  @override
+  String get supportCryptoCountries =>
+      'كل الدول: من أي مكان تتوفر فيه محفظة عملات مشفرة أو منصة تداول، دون الحاجة إلى بطاقة مصرفية.';
+
+  @override
+  String get supportCryptoNetworkLabel => 'الشبكة';
+
+  @override
+  String get supportCryptoNetworkValue =>
+      'BEP20 (BNB Smart Chain، وتسمى أيضًا BSC)';
+
+  @override
+  String get supportCryptoAddressLabel => 'عنوان المحفظة';
+
+  @override
+  String get supportCryptoWarning =>
+      'أرسل USDT فقط عبر شبكة BEP20. إرسال عملة أخرى أو استخدام شبكة أخرى إلى هذا العنوان يؤدي إلى ضياع المبلغ.';
+
+  @override
+  String get supportCheckNote =>
+      'قبل الدفع، قارن الرقم أو العنوان بالصفحة الرسمية للمشروع على GitHub. شكرًا لدعمك.';
+
+  @override
+  String get contributeTitle => 'المساهمة';
+
+  @override
+  String get contributeIntro =>
+      'شيفرة نداء على GitHub وكل أشكال المساعدة موضع ترحيب. طرق المشاركة:';
+
+  @override
+  String get contributeWayIssues =>
+      'الإبلاغ عن خطأ أو فكرة: افتح Issue على GitHub وأرفق رقم الإصدار وتقرير التشخيص من هذه الصفحة (لا يحتوي على أسماء أو أرقام أو أي شيء قلته).';
+
+  @override
+  String get contributeWayCode =>
+      'الشيفرة: اعمل Fork للمستودع، وأجرِ التغيير في فرع، وشغّل الاختبارات ثم أرسل Pull Request. خطوات البناء والاختبار في ملف README.';
+
+  @override
+  String get contributeWayTranslate =>
+      'الترجمة: نصوص التطبيق في المجلد packages/dialer_lib/lib/l10n. أرسل تصحيحًا أو لغة جديدة؛ ومراجعة متحدث أصلي لها قيمة كبيرة.';
+
+  @override
+  String get contributeWayTest =>
+      'الاختبار: جرّب نداء على هواتف من شركات مختلفة، بشريحة واحدة أو شريحتين وبأسماء بلغتك، وأبلغ بما تراه.';
+
+  @override
+  String get contributeRepoLabel => 'مستودع الشيفرة';
+
+  @override
+  String get contributeIssuesLabel => 'الأخطاء والأفكار';
 }

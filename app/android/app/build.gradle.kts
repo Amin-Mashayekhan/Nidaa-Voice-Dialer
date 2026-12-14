@@ -20,7 +20,7 @@ val dialOnly = (System.getenv("DIAL_ONLY") ?: findProperty("dialOnly")?.toString
     ?.equals("true", ignoreCase = true) == true
 
 android {
-    namespace = "com.example.voice_dialer"
+    namespace = "app.nidaa"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -30,9 +30,9 @@ android {
     }
 
     defaultConfig {
-        // OWNER: replace with your own application id before the first
-        // upload (it can never change afterwards), e.g. "app.nidaa.dialer".
-        applicationId = "com.example.voice_dialer"
+        // Never change after the first release: phones and stores treat
+        // another id as another app, and updates stop installing.
+        applicationId = "app.nidaa"
         // Android 8.0: TelecomManager.placeCall and the SIM list.
         minSdk = maxOf(26, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion

@@ -77,7 +77,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get onbPrivacyBodyFile =>
-      'برای پیدا کردن نامی که می‌گویید، ندا پرونده‌ی مخاطبانی (.vcf) را می‌خواند که شما انتخاب می‌کنید. این پرونده روی همین دستگاه خوانده می‌شود، فقط تا وقتی برنامه باز است در حافظه می‌ماند و هرگز بارگذاری نمی‌شود.';
+      'برای پیدا کردن نامی که دنبالش هستید، ندا پرونده‌ی مخاطبانی (.vcf) را می‌خواند که شما انتخاب می‌کنید. این پرونده روی همین دستگاه خوانده می‌شود، فقط تا وقتی برنامه باز است در حافظه می‌ماند و هرگز بارگذاری نمی‌شود.';
 
   @override
   String get onbAgree => 'موافقم و ادامه می‌دهم';
@@ -249,8 +249,8 @@ class AppLocalizationsFa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count مخاطب بارگذاری شد',
-      one: '1 مخاطب بارگذاری شد',
+      other: '$count مخاطب بارگذاری شد.',
+      one: '1 مخاطب بارگذاری شد.',
     );
     return '$_temp0';
   }
@@ -550,7 +550,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get privacyQuestionsHeading => 'پرسش‌ها';
 
   @override
-  String get privacyQuestionsBody => 'به ما بنویسید: [OWNER: contact address].';
+  String privacyQuestionsBody(String email, String telegram) {
+    return 'به $email ایمیل بزنید یا در تلگرام به $telegram پیام دهید.';
+  }
 
   @override
   String get storageWriteFailed =>
@@ -559,4 +561,131 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get settingsDamaged =>
       'پرونده‌ی تنظیمات آسیب دیده بود و کنار گذاشته شد. ندا با تنظیمات پیش‌فرض شروع به کار کرد.';
+
+  @override
+  String get onbWelcomeTitleTyping => 'نام را تایپ کنید. تماس بگیرید.';
+
+  @override
+  String get onbWelcomeBodyTyping =>
+      'چند حرف از نام کسی را که می‌خواهید با او تماس بگیرید تایپ کنید و او را از یک فهرست کوتاه انتخاب کنید.';
+
+  @override
+  String get importCouldNotOpen => 'این پرونده باز نشد.';
+
+  @override
+  String get permChecking => 'در حال بررسی…';
+
+  @override
+  String get privacyVoiceNone =>
+      'ندا روی رایانه تشخیص گفتار ندارد و هرگز از میکروفون استفاده نمی‌کند: نام را تایپ می‌کنید.';
+
+  @override
+  String get privacyNetworkDesktop =>
+      'برنامه روی رایانه هیچ اتصال شبکه‌ای برقرار نمی‌کند. پرونده‌ی مخاطبان شما روی همین رایانه خوانده می‌شود و چیزی به جایی فرستاده نمی‌شود.';
+
+  @override
+  String get aboutAuthorTitle => 'درباره‌ی سازنده';
+
+  @override
+  String get aboutAuthorIntro =>
+      'ندا را یک توسعه‌دهنده‌ی مستقل می‌سازد و نگهداری می‌کند. برای گزارش مشکل، پیشنهاد یا همکاری با من در تماس باشید.';
+
+  @override
+  String get aboutContactName => 'نام';
+
+  @override
+  String get aboutContactGithub => 'GitHub';
+
+  @override
+  String get aboutContactTelegram => 'تلگرام';
+
+  @override
+  String get aboutContactEmail => 'ایمیل';
+
+  @override
+  String get aboutContactPhone => 'موبایل';
+
+  @override
+  String get aboutPhoneNote =>
+      'تماس و پیامک فقط از داخل ایران. از خارج از ایران فقط تلگرام.';
+
+  @override
+  String get aboutLicenceNote =>
+      'ندا با مجوز MIT منتشر شده است: می‌توانید آزادانه از آن استفاده کنید، آن را تغییر دهید و پخش کنید.';
+
+  @override
+  String get aboutCopy => 'کپی';
+
+  @override
+  String get aboutCopied => 'کپی شد.';
+
+  @override
+  String get supportTitle => 'حمایت مالی';
+
+  @override
+  String get supportIntro =>
+      'ندا رایگان است، تبلیغ ندارد، حساب کاربری نمی‌خواهد و هیچ قابلیتی پشت پرداخت قفل نیست. اگر برایتان مفید بود و خواستید از ادامه‌ی توسعه‌ی آن حمایت کنید، از یکی از راه‌های زیر استفاده کنید. حمایت کاملاً اختیاری است و از هر مبلغی سپاسگزارم.';
+
+  @override
+  String get supportCardTitle => 'کارت بانکی ایران';
+
+  @override
+  String get supportCardCountries =>
+      'فقط ایران: کارت‌های بانکی ایرانی عضو شبکه‌ی شتاب. از خارج از ایران با این کارت نمی‌شود پرداخت کرد؛ از رمزارز استفاده کنید.';
+
+  @override
+  String get supportCardNumberLabel => 'شماره‌ی کارت';
+
+  @override
+  String get supportCryptoTitle => 'رمزارز USDT (تتر)';
+
+  @override
+  String get supportCryptoCountries =>
+      'همه‌ی کشورها: از هر جا که کیف پول یا صرافی رمزارز در دسترس باشد، بدون نیاز به کارت بانکی.';
+
+  @override
+  String get supportCryptoNetworkLabel => 'شبکه';
+
+  @override
+  String get supportCryptoNetworkValue => 'BEP20 (BNB Smart Chain یا BSC)';
+
+  @override
+  String get supportCryptoAddressLabel => 'آدرس کیف پول';
+
+  @override
+  String get supportCryptoWarning =>
+      'فقط USDT را از طریق شبکه‌ی BEP20 بفرستید. ارسال رمزارز دیگر یا ارسال از شبکه‌ی دیگر به این آدرس باعث از دست رفتن مبلغ می‌شود.';
+
+  @override
+  String get supportCheckNote =>
+      'پیش از پرداخت، شماره یا آدرس را با صفحه‌ی رسمی پروژه در GitHub تطبیق دهید. ممنون از حمایت شما.';
+
+  @override
+  String get contributeTitle => 'مشارکت در پروژه';
+
+  @override
+  String get contributeIntro =>
+      'کد ندا در GitHub است و هر کمکی پذیرفته می‌شود. راه‌های مشارکت:';
+
+  @override
+  String get contributeWayIssues =>
+      'گزارش خطا یا پیشنهاد: در GitHub یک Issue بسازید و شماره‌ی نسخه و گزارش عیب‌یابی همین صفحه را ضمیمه کنید (هیچ نام، شماره یا گفته‌ای از شما در آن نیست).';
+
+  @override
+  String get contributeWayCode =>
+      'کد: مخزن را Fork کنید، تغییر را در یک شاخه انجام دهید، آزمون‌ها را اجرا کنید و Pull Request بفرستید. راهنمای ساخت و آزمون در README است.';
+
+  @override
+  String get contributeWayTranslate =>
+      'ترجمه: متن‌های برنامه در پوشه‌ی packages/dialer_lib/lib/l10n هستند. اصلاح یا زبان تازه بفرستید؛ بازبینی یک گویشور بومی بسیار ارزشمند است.';
+
+  @override
+  String get contributeWayTest =>
+      'آزمایش: ندا را روی گوشی‌های سازندگان مختلف، با یک یا دو سیم‌کارت و با نام‌هایی به زبان خودتان بیازمایید و نتیجه را گزارش کنید.';
+
+  @override
+  String get contributeRepoLabel => 'مخزن کد';
+
+  @override
+  String get contributeIssuesLabel => 'خطاها و پیشنهادها';
 }

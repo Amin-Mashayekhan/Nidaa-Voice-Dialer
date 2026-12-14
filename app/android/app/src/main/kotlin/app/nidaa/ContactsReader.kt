@@ -1,4 +1,4 @@
-package com.example.voice_dialer
+package app.nidaa
 
 import android.content.ContentResolver
 import android.database.ContentObserver
