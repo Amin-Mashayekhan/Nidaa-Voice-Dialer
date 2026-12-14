@@ -9,7 +9,7 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [master, main]
   pull_request:
 
 permissions:
@@ -102,7 +102,10 @@ jobs:
           DIAL_ONLY: "true"
         run: |
           flutter build apk --debug
-          MANIFEST=$(find build/app/intermediates/merged_manifest* -name AndroidManifest.xml | head -1)
+          MANIFEST=$(find build/app/intermediates/merged_manifest/debug -path '*processDebugMainManifest*' -name AndroidManifest.xml | head -1)
+          if [ -z "$MANIFEST" ]; then
+            echo "merged debug manifest not found; update this check"; exit 1
+          fi
           if grep -q 'android.permission.CALL_PHONE' "$MANIFEST"; then
             echo "dial-only build still asks for CALL_PHONE"; exit 1
           fi
