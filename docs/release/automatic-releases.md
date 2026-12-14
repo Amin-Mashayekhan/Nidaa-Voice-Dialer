@@ -20,9 +20,9 @@ https://github.com/<owner>/<repo>/releases/latest/download/<file>
 | `Nidaa-android-x64.apk` | Android emulators and x86 tablets |
 | `Nidaa-android-dial-only-arm64.apk` | Android without `CALL_PHONE` / `READ_PHONE_STATE` (every number opens in the phone app) |
 | `Nidaa-android.aab` | app bundle, for stores that take one |
-| `Nidaa-windows-x64.zip` | Windows 10/11; unzip and run `voice_dialer.exe` |
+| `Nidaa-windows-x64.zip` | Windows 10/11; unzip and run `Nidaa.exe` |
 | `Nidaa-macos.zip` | macOS 11+, one app for Apple silicon and Intel; not signed |
-| `Nidaa-linux-x64.tar.gz` | Linux x64 (GTK 3); unpack and run `Nidaa/voice_dialer` |
+| `Nidaa-linux-x64.tar.gz` | Linux x64 (GTK 3); unpack and run `Nidaa/nidaa` |
 | `Nidaa-web.zip` | the web app for the root of any static host |
 | `SHA256SUMS.txt` | checksums of the files above |
 

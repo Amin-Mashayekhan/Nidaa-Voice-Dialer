@@ -1,6 +1,7 @@
 # 0004 — Name and brand: "Nidaa"
 
-**Status:** proposed by the builder; the owner decides (see owner-tasks)
+**Status:** accepted by the owner on 2026-12-14 (name Nidaa, application id
+`app.nidaa`)
 
 ## Decision
 
@@ -15,8 +16,15 @@
   [docs/brand/brand-guide.md](../brand/brand-guide.md).
 - One geometry source (`dialer_lib/lib/src/ui/brand.dart`) feeds both the
   in-app mark and every icon (`app/tool/make_brand_assets.dart`).
-- Code identifiers stay neutral (`voice_dialer`, `dialer_core`,
-  `dialer_lib`), so a rename touches only texts, icons and the application id.
+- Everything a user or the system sees carries the brand: application id
+  `app.nidaa`, Kotlin package `app.nidaa`, platform channels
+  `app.nidaa/{native,contacts,speech}`, `Nidaa.exe` (Windows), `nidaa`
+  (Linux, lower case by custom), `Nidaa.app` (macOS).
+- Dart package names stay neutral (`voice_dialer`, `voice_dialer_workspace`,
+  `dialer_core`, `dialer_lib`): no user ever sees them, they describe what
+  the code does, and renaming them would touch every import for nothing.
+- The application id must never change after the first store upload: it is
+  how stores and phones know the app, and saved settings live under it.
 
 ## Not checked
 

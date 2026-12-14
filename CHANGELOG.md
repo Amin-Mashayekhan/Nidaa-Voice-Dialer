@@ -14,6 +14,9 @@ in `app/pubspec.yaml` (`+N`) only goes up.
 - CI runs on `master` (and `main`).
 - Application id `app.nidaa` (Android, macOS, Linux); Kotlin package
   `app.nidaa`. MIT licence.
+- Names users see follow the brand: `Nidaa.exe` on Windows, `nidaa` on
+  Linux, `Nidaa.app` on macOS (test host fixed to match). Android platform
+  channels are `app.nidaa/{native,contacts,speech}`.
 - About: the developer's contact details, ways to support the project and
   to contribute (each value can be copied). The privacy notice names the
   contact address and tells each platform about itself (no network on a

@@ -26,8 +26,8 @@ import java.util.concurrent.Executors
  * Reading the address book runs on a background thread; answers go back on
  * the main thread.
  *
- * Channels: `voice_dialer/native` (calls), `voice_dialer/contacts` (an event
- * per address-book change, while listened to) and `voice_dialer/speech`
+ * Channels: `app.nidaa/native` (calls), `app.nidaa/contacts` (an event
+ * per address-book change, while listened to) and `app.nidaa/speech`
  * (speech events).
  */
 class MainActivity : FlutterActivity() {
@@ -46,8 +46,8 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
-        MethodChannel(messenger, "voice_dialer/native").setMethodCallHandler(::onCall)
-        EventChannel(messenger, "voice_dialer/contacts").setStreamHandler(
+        MethodChannel(messenger, "app.nidaa/native").setMethodCallHandler(::onCall)
+        EventChannel(messenger, "app.nidaa/contacts").setStreamHandler(
             object : EventChannel.StreamHandler {
                 override fun onListen(arguments: Any?, sink: EventChannel.EventSink) {
                     contactsSink = sink
@@ -60,7 +60,7 @@ class MainActivity : FlutterActivity() {
                 }
             },
         )
-        EventChannel(messenger, "voice_dialer/speech").setStreamHandler(
+        EventChannel(messenger, "app.nidaa/speech").setStreamHandler(
             object : EventChannel.StreamHandler {
                 override fun onListen(arguments: Any?, sink: EventChannel.EventSink) {
                     speechSink = sink

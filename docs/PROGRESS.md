@@ -38,7 +38,10 @@ compile/target SDK from Flutter, `minSdk` 26.
   search) and the 17 screen findings in `screens_review_test.dart`. Also
   fixed: missing imports in `app/lib/src/platform/desktop/desktop_services.dart`
   (every `app` build failed). Results: `flutter analyze --fatal-infos` clean,
-  dialer_core 85 tests, dialer_lib 87 tests, debug APK builds as `app.nidaa`.
+  dialer_core 85 tests, dialer_lib 87 tests, debug APK builds as `app.nidaa`
+  (channels `app.nidaa/*` checked in the dex), release Windows build gives
+  `Nidaa.exe` and starts. macOS and Linux names were changed but not built
+  here (no Mac or Linux machine): CI builds them.
   CI itself has still not been seen running.
 - **Privacy notice order changed**: Network and Voice come first (what may
   leave the device), then Contacts, so each platform's own line is seen
@@ -103,8 +106,8 @@ Known matcher misses are listed in `docs/decisions/0003-matcher-tuning.md`.
 
 ## Next steps
 
-1. Owner: `docs/owner-tasks.md` (application id, signing key, name check,
-   placeholders, git repository).
+1. Owner: `docs/owner-tasks.md` (signing key and GitHub secrets, name
+   check in the stores, legal placeholders).
 2. Run the manual checklist on two dual-SIM phones and one single-SIM phone.
 3. Spikes A1–A4 (plan, step 1); record M3 with consent.
 4. Offline speech engine for desktop and as the Android default if A1 says so.

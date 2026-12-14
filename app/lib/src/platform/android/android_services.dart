@@ -4,9 +4,9 @@ import 'package:dialer_core/dialer_core.dart';
 import 'package:dialer_lib/dialer_lib.dart';
 import 'package:flutter/services.dart';
 
-const MethodChannel _native = MethodChannel('voice_dialer/native');
-const EventChannel _contactsEvents = EventChannel('voice_dialer/contacts');
-const EventChannel _speechEvents = EventChannel('voice_dialer/speech');
+const MethodChannel _native = MethodChannel('app.nidaa/native');
+const EventChannel _contactsEvents = EventChannel('app.nidaa/contacts');
+const EventChannel _speechEvents = EventChannel('app.nidaa/speech');
 
 /// The Android services, over the channels that `MainActivity.kt` serves.
 Future<PlatformServices> buildAndroidServices(DocumentStore documents) async {
