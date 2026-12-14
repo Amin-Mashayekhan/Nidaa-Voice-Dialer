@@ -12,6 +12,7 @@ import 'package:dialer_lib/src/screens/onboarding_screen.dart';
 import 'package:dialer_lib/src/screens/privacy_screen.dart';
 import 'package:dialer_lib/src/screens/settings_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -139,10 +140,7 @@ void main() {
     expect(data.hasAction(SemanticsAction.tap), isTrue);
     expect(data.flagsCollection.isButton, isTrue);
 
-    tester.binding.pipelineOwner.semanticsOwner!.performAction(
-      node.id,
-      SemanticsAction.tap,
-    );
+    node.owner!.performAction(node.id, SemanticsAction.tap);
     await tester.pumpAndSettle();
     expect(h.model.dialer.state.phase, isA<Listening>());
     expect(find.bySemanticsLabel('Stop listening'), findsOneWidget);
@@ -165,7 +163,10 @@ void main() {
     await tester.tap(find.byIcon(Icons.mic));
     await tester.pumpAndSettle();
     expect(h.model.dialer.state.phase, isA<Listening>());
-    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, '');
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      '',
+    );
 
     h.fakes.speech.emit(SpeechFinal(const ['علی']));
     await tester.pumpAndSettle();
