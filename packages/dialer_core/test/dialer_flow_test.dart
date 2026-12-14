@@ -160,6 +160,32 @@ void main() {
       r.send(const QueryTyped(''));
       expect(r.phase, isA<Idle>());
     });
+
+    test('typing while a search runs replaces that search', () {
+      final r = Run()
+        ..send(const MicPressed())
+        ..send(Heard(const ['x']));
+      final spoken = r.state.requestId;
+      final out = r.send(const QueryTyped('sa'));
+      expect((out.single as RunMatch).hypotheses, ['sa']);
+      expect(r.phase, isA<Matching>());
+      r.send(MatchReady(spoken, resultOf([ali])));
+      expect(r.phase, isA<Matching>(), reason: 'the spoken search is old now');
+      r.send(MatchReady(r.state.requestId, resultOf([sara])));
+      expect((r.phase as ShowingResults).shows('sara'), isTrue);
+      expect((r.phase as ShowingResults).typed, isTrue);
+    });
+
+    test('emptying the field while a search runs drops that search', () {
+      final r = Run()
+        ..send(const MicPressed())
+        ..send(Heard(const ['x']));
+      final spoken = r.state.requestId;
+      expect(r.send(const QueryTyped(' ')), isEmpty);
+      expect(r.phase, isA<Idle>());
+      r.send(MatchReady(spoken, resultOf([ali])));
+      expect(r.phase, isA<Idle>());
+    });
   });
 
   group('the path to a call', () {
@@ -285,6 +311,28 @@ void main() {
       expect(s.effects.last, isA<OpenDialer>());
     });
 
+    test("the system's emergency answer holds when the number's spacing "
+        'changed after it was shown', () {
+      // The system is asked about the contact as it is now; the list holds
+      // it as it was. Same digits, so the call goes on - but not directly.
+      final shown = Contact(
+        key: 'hotline',
+        name: 'اورژانس',
+        phones: const [PhoneEntry(number: '10111')],
+      );
+      final now = Contact(
+        key: 'hotline',
+        name: 'اورژانس',
+        phones: const [PhoneEntry(number: '10 111')],
+      );
+      final r = Run()
+        ..showResults([shown])
+        ..tapAndRefresh(shown, fresh: now, emergency: {'10 111'});
+      expect(r.effects.whereType<EnsureCallPermission>(), isEmpty);
+      expect(r.effects.last, isA<OpenDialer>());
+      expect(r.state.notice, DialerNotice.specialNumber);
+    });
+
     test('the contact changed between showing and tapping: match again', () {
       final edited = Contact(
         key: 'ali',
@@ -369,6 +417,8 @@ void main() {
       const ContactTapped('stranger'),
       for (final c in contacts) ContactRefreshed(c.key, c),
       ContactRefreshed('ali', null),
+      // The system calls one of Sara's two numbers an emergency number.
+      ContactRefreshed('sara', sara, emergency: {sara.phones.first.number}),
       const NumberChosen(0),
       const NumberChosen(1),
       const NumberChosen(5),
@@ -396,7 +446,12 @@ void main() {
       ],
       Matching() => [MatchReady(s.requestId, resultOf(contacts))],
       ShowingResults() => [for (final c in contacts) ContactTapped(c.key)],
-      Confirming(:final contact) => [ContactRefreshed(contact.key, contact)],
+      Confirming(:final contact) => [
+        ContactRefreshed(contact.key, contact),
+        ContactRefreshed(contact.key, contact),
+        if (contact.key == 'sara')
+          ContactRefreshed('sara', sara, emergency: {sara.phones.first.number}),
+      ],
       ChoosingNumber() => [const NumberChosen(0), const NumberChosen(1)],
       CheckingPermission() => [const CallPermissionAnswered(granted: true)],
       LoadingSims() => [
@@ -413,7 +468,10 @@ void main() {
       var calls = 0;
       for (var run = 0; run < 20000; run++) {
         var state = const DialerState();
-        String? tappedKey; // the contact last tapped while shown
+        // The contact tapped while shown, until the flow leaves the path
+        // to the call: a later call needs a new tap.
+        String? tappedKey;
+        var emergencySaid = const <String>{};
         var shownKeys = <String>{};
         String? chosenSim;
         List<SimCard>? lastSims;
@@ -438,6 +496,11 @@ void main() {
             chosenSim = null;
             pickerSeen = false;
           }
+          if (event is ContactRefreshed &&
+              before is Confirming &&
+              before.contact.key == event.key) {
+            emergencySaid = event.emergency;
+          }
           if (event is SimChosen && before is ChoosingSim) {
             chosenSim = event.simId;
           }
@@ -456,6 +519,11 @@ void main() {
               contains(effect.number),
             );
             expect(isSpecialNumber(effect.number), isFalse);
+            expect(
+              emergencySaid,
+              isNot(contains(effect.number)),
+              reason: 'a direct call to a number the system calls emergency',
+            );
             final loaded = (event as SimsLoaded).lookup;
             if (pickerSeen) {
               expect(
@@ -475,11 +543,37 @@ void main() {
               expect(effect.simId, isNull);
             }
           }
+          if (next.phase is! CallPhase) {
+            tappedKey = null;
+            emergencySaid = const {};
+          }
           state = next;
         }
       }
       // The sequences must reach calls, or they prove nothing.
       expect(calls, greaterThan(2000));
+    });
+
+    test('a build without direct calls never places one', () {
+      final random = Random(11);
+      var handedOver = 0;
+      for (var run = 0; run < 5000; run++) {
+        var state = const DialerState();
+        for (var step = 0; step < 40; step++) {
+          final fitting = guided(state);
+          final events = fitting.isNotEmpty && random.nextBool()
+              ? fitting
+              : pool(state);
+          final event = events[random.nextInt(events.length)];
+          final (next, effects) = DialerFlow.next(state, event, dialOnly);
+          expect(effects.whereType<PlaceCall>(), isEmpty);
+          expect(effects.whereType<EnsureCallPermission>(), isEmpty);
+          expect(effects.whereType<LoadSims>(), isEmpty);
+          handedOver += effects.whereType<OpenDialer>().length;
+          state = next;
+        }
+      }
+      expect(handedOver, greaterThan(500));
     });
   });
 }

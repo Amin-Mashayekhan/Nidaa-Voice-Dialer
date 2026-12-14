@@ -446,7 +446,11 @@ abstract final class DialerFlow {
         return (s.copyWith(phase: ListenError(failure)), const []);
 
       case QueryTyped(:final text):
-        if (!_accepting(phase) && phase is! Listening) return (s, const []);
+        // Also while a search runs: the field has changed, and the answer
+        // that is on its way is for text the person no longer sees.
+        if (!_accepting(phase) && phase is! Listening && phase is! Matching) {
+          return (s, const []);
+        }
         final cancel = phase is Listening
             ? const [CancelListening()]
             : const <DialerEffect>[];
@@ -685,9 +689,12 @@ abstract final class DialerFlow {
     Set<String> emergency,
     FlowConfig config,
   ) {
+    // The system was asked about the contact as it is now, the number here
+    // is the one that was shown: the same digits, perhaps spaced otherwise.
+    final digits = dialableDigits(phone.number);
     final special = isSpecialNumber(
       phone.number,
-      platformSaysEmergency: emergency.contains(phone.number),
+      platformSaysEmergency: emergency.any((e) => dialableDigits(e) == digits),
     );
     if (special) {
       return (

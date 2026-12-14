@@ -61,15 +61,47 @@ class NoSimDirectory implements SimDirectory {
 
 /// The number as a "tel:" link: only the characters a dialer uses, with
 /// "#" escaped. Nothing else from the contact goes into the command line.
-Uri telUri(String number) {
+/// Null when nothing of the number can be dialled.
+Uri? telUri(String number) {
   final dialable = latinDigits(number).replaceAll(RegExp('[^0-9+*#,;]'), '');
+  if (dialable.isEmpty) return null;
   return Uri.parse('tel:${dialable.replaceAll('#', '%23')}');
+}
+
+/// Runs a program and gives its exit code, or null when it is still
+/// running after the time it was given.
+typedef ProgramRunner =
+    Future<int?> Function(String executable, List<String> arguments);
+
+/// How long the program that opens a link may take. Most return at once;
+/// some (xdg-open without a desktop environment) stay until the program
+/// they opened is closed, and that must not hold the call screen.
+const Duration linkOpenerLimit = Duration(seconds: 5);
+
+/// Starts [executable] without a shell and waits for it, at most [limit].
+/// A program that outlives the limit is left running: by then it is
+/// showing whatever it opens.
+Future<int?> runWithLimit(
+  String executable,
+  List<String> arguments, {
+  Duration limit = linkOpenerLimit,
+}) async {
+  final process = await Process.start(executable, arguments);
+  // Nothing is read from it; unread output would fill the pipe and hold
+  // the program.
+  unawaited(process.stdout.drain<void>().catchError((Object _) {}));
+  unawaited(process.stderr.drain<void>().catchError((Object _) {}));
+  return process.exitCode
+      .then<int?>((code) => code)
+      .timeout(limit, onTimeout: () => null);
 }
 
 /// Hands numbers to whatever the system opens "tel:" links with (a phone
 /// link app, a softphone). Emergency checks come from the shared rules.
 class TelLinkCallPlacer implements CallPlacer {
-  const TelLinkCallPlacer();
+  const TelLinkCallPlacer({this.run = runWithLimit});
+
+  final ProgramRunner run;
 
   @override
   Future<CallOutcome> placeCall(String number, {String? simId}) async =>
@@ -77,15 +109,17 @@ class TelLinkCallPlacer implements CallPlacer {
 
   @override
   Future<bool> openDialer(String number) async {
-    final link = telUri(number).toString();
+    final link = telUri(number)?.toString();
+    if (link == null) return false;
     final (exe, args) = switch (Platform.operatingSystem) {
       'macos' => ('open', [link]),
       'windows' => ('rundll32', ['url.dll,FileProtocolHandler', link]),
       _ => ('xdg-open', [link]),
     };
     try {
-      final result = await Process.run(exe, args);
-      return result.exitCode == 0;
+      // Still running after the limit: it is showing the handler.
+      final exitCode = await run(exe, args);
+      return exitCode == null || exitCode == 0;
     } on ProcessException {
       return false;
     }
@@ -110,8 +144,8 @@ class DesktopFilePicker implements ContactsFilePicker {
       }
       // Any other exit is "cancelled" (zenity 1, kdialog 1, osascript 1).
       if (result.exitCode != 0) return null;
-      final path = (result.stdout as String).trim();
-      if (path.isEmpty) return null;
+      final path = chosenPath(result.stdout as String);
+      if (path == null) return null;
       final text = await read(path);
       if (text == null) return null;
       return PickedFile(
@@ -164,20 +198,44 @@ class DesktopFilePicker implements ContactsFilePicker {
       r"$d.Filter = 'Contacts (*.vcf)|*.vcf|All files (*.*)|*.*'; "
       r"if ($d.ShowDialog() -eq 'OK') { [Console]::OutputEncoding = [Text.Encoding]::UTF8; $d.FileName } else { exit 1 }";
 
-  /// Reads at most one byte more than a contacts file may weigh, so a huge
-  /// file is reported as too large instead of filling the memory.
+  /// A UTF-8 byte-order mark, which is not part of the text.
+  static const List<int> _byteOrderMark = [0xEF, 0xBB, 0xBF];
+
+  /// Reads at most one byte more than a contacts file may weigh (not
+  /// counting a byte-order mark), so a huge file is reported as too large
+  /// instead of filling the memory.
   @override
   Future<String?> read(String path) async {
     final file = File(path);
     if (!file.existsSync()) return null;
     final raf = await file.open();
     try {
-      final bytes = await raf.read(maxContactsFileBytes + 1);
-      var text = utf8.decode(bytes, allowMalformed: true);
-      if (text.startsWith('\uFEFF')) text = text.substring(1);
-      return text;
+      final bytes = await raf.read(
+        maxContactsFileBytes + _byteOrderMark.length + 1,
+      );
+      var start = 0;
+      if (bytes.length >= _byteOrderMark.length &&
+          bytes[0] == _byteOrderMark[0] &&
+          bytes[1] == _byteOrderMark[1] &&
+          bytes[2] == _byteOrderMark[2]) {
+        start = _byteOrderMark.length;
+      }
+      return utf8.decode(
+        Uint8List.sublistView(bytes, start),
+        allowMalformed: true,
+      );
     } finally {
       await raf.close();
     }
   }
+}
+
+/// The path a file chooser printed: its output without the line break at
+/// the end. Spaces belong to the name. Null when it printed nothing.
+String? chosenPath(String output) {
+  var end = output.length;
+  while (end > 0 && (output[end - 1] == '\n' || output[end - 1] == '\r')) {
+    end--;
+  }
+  return end == 0 ? null : output.substring(0, end);
 }

@@ -51,14 +51,20 @@ class WebSpeechEngine implements SpeechEngine {
       unawaited(out.close());
       return out.stream;
     }
+    // One session at a time: a session that was left running is stopped
+    // (its stream then ends without an answer).
+    final previous = _active;
+    if (previous != null) _abort(previous);
     final r = ctor.callAsConstructor<JSObject>();
     _active = r;
     var ended = false;
-    void end(SpeechEvent last) {
+    // The one place a session ends: with a last event, or with none (the
+    // listener reads a stream that just ends as silence).
+    void end([SpeechEvent? last]) {
       if (ended) return;
       ended = true;
       if (identical(_active, r)) _active = null;
-      out.add(last);
+      if (last != null) out.add(last);
       unawaited(out.close());
     }
 
@@ -95,24 +101,13 @@ class WebSpeechEngine implements SpeechEngine {
       }).toJS
       ..['onerror'] = ((JSObject event) {
         final code = (event['error'] as JSString?)?.toDart;
-        // "aborted" follows our own cancel: the session just ends.
-        if (code == 'aborted') {
-          if (!ended) {
-            ended = true;
-            unawaited(out.close());
-          }
-          return;
-        }
+        // "aborted" follows a cancel (ours, or the browser's when the page
+        // loses the microphone): the session just ends.
+        if (code == 'aborted') return end();
         end(SpeechFailed(_failure(code)));
       }).toJS
-      ..['onend'] = ((JSObject _) {
-        // Ended without a result: the stream's end counts as silence.
-        if (!ended) {
-          ended = true;
-          if (identical(_active, r)) _active = null;
-          unawaited(out.close());
-        }
-      }).toJS;
+      // Ended without a result: the stream's end counts as silence.
+      ..['onend'] = ((JSObject _) => end()).toJS;
     try {
       r.callMethod<JSAny?>('start'.toJS);
     } on Object {
@@ -202,51 +197,73 @@ class WebTelLinks implements CallPlacer {
 /// The browser's file chooser. The file is read into memory; the page
 /// cannot open it again later, so nothing is remembered.
 class WebFilePicker implements ContactsFilePicker {
+  /// Ends the chooser that is still open, as "cancelled".
+  void Function()? _closeOpenChooser;
+
   @override
   Future<PickedFile?> pick() {
+    // A browser that does not report "cancel" leaves the earlier call
+    // waiting for ever; asking again ends it.
+    _closeOpenChooser?.call();
+
     final done = Completer<PickedFile?>();
+    // In the page, but not shown: some browsers (Safari on phones) report
+    // nothing for a file field that is not part of the page.
     final input = web.document.createElement('input') as web.HTMLInputElement
       ..type = 'file'
-      ..accept = '.vcf,.vcard,text/vcard,text/x-vcard';
+      ..accept = '.vcf,.vcard,text/vcard,text/x-vcard'
+      ..style.display = 'none';
+    late final JSFunction onChange;
+    late final JSFunction onCancel;
+    late final void Function() close;
+    // The one place a chooser ends: its listeners and its element go.
+    void finish({PickedFile? file, Object? error}) {
+      if (done.isCompleted) return;
+      input
+        ..removeEventListener('change', onChange)
+        ..removeEventListener('cancel', onCancel)
+        ..remove();
+      if (identical(_closeOpenChooser, close)) _closeOpenChooser = null;
+      if (error == null) {
+        done.complete(file);
+      } else {
+        done.completeError(error);
+      }
+    }
+
+    close = finish;
+    onChange = ((web.Event _) {
+      final file = input.files?.item(0);
+      if (file == null) return finish();
+      unawaited(
+        _read(file).then(
+          (picked) => finish(file: picked),
+          onError: (Object e) => finish(error: e),
+        ),
+      );
+    }).toJS;
+    onCancel = ((web.Event _) => finish()).toJS;
+    _closeOpenChooser = close;
+    web.document.body?.append(input);
     input
-      ..addEventListener(
-        'change',
-        ((web.Event _) {
-          final file = input.files?.item(0);
-          if (file == null) {
-            if (!done.isCompleted) done.complete(null);
-            return;
-          }
-          unawaited(_readInto(file, done));
-        }).toJS,
-      )
-      ..addEventListener(
-        'cancel',
-        ((web.Event _) {
-          if (!done.isCompleted) done.complete(null);
-        }).toJS,
-      )
+      ..addEventListener('change', onChange)
+      ..addEventListener('cancel', onCancel)
       ..click();
     return done.future;
   }
 
-  static Future<void> _readInto(
-    web.File file,
-    Completer<PickedFile?> done,
-  ) async {
-    try {
-      // Past the limit, only the start is read: enough to report the size.
-      final blob = file.size > maxContactsFileBytes
-          ? file.slice(0, maxContactsFileBytes + 1)
-          : file;
-      var text = (await blob.text().toDart).toDart;
-      if (text.startsWith('\uFEFF')) text = text.substring(1);
-      if (!done.isCompleted) {
-        done.complete(PickedFile(text: text, name: file.name));
-      }
-    } on Object catch (e) {
-      if (!done.isCompleted) done.completeError(e);
-    }
+  /// A UTF-8 byte-order mark, which is not part of the text.
+  static const int _byteOrderMarkBytes = 3;
+
+  static Future<PickedFile> _read(web.File file) async {
+    // Past the limit only the start is read: enough for the caller to see
+    // that the text is longer than a contacts file may be, also after the
+    // byte-order mark is taken off.
+    const most = maxContactsFileBytes + _byteOrderMarkBytes + 1;
+    final blob = file.size > most ? file.slice(0, most) : file;
+    var text = (await blob.text().toDart).toDart;
+    if (text.startsWith('\uFEFF')) text = text.substring(1);
+    return PickedFile(text: text, name: file.name);
   }
 
   @override
